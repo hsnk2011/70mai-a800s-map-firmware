@@ -26,7 +26,14 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, based on the o
 - فقط برای **A800S (DR2800)**. روی مدل دیگری فلش نکنید.
 - این فریمور رسمی نیست. با مسئولیت خودتان نصب کنید. برای برگشت یا وقتی دوربین بالا نمی‌آید، فایل بازیابی (فریمور رسمی) را فلش کنید؛ بخش «بازیابی» را ببینید.
 
-### تازه‌های v3.6
+### تازه‌های v3.7.2
+- **روشن کردن ماشین درست بعد از بیدار شدن دوربین با ضربه** (مثلاً باز کردن در و بلافاصله استارت): قبلاً صفحه تا آخر رانندگی روی لوگو می‌ماند. حالا صفحه عادی می‌آید؛ در این حالت تصویر و ضبط حدود ۲۰ ثانیه بعد از روشن شدن شروع می‌شوند.
+- **علامت و هشدار دوربین سرعتِ خود فریمور اصلی دیگر هیچ‌وقت روی صفحه نمی‌آید**؛ هشدار و علامت دوربین فقط از نقشه است.
+- **ضربه در پارک:** برنامهٔ منو بعد از شروع ضبط پارک بالا می‌آید، تا ویدیوی ضربه به‌عنوان ویدیوی عادی ذخیره نشود.
+- **خاموش کردن ماشین:** پیام «ورود به حالت پارک» کامل پخش می‌شود و بعدش صدای زنگ پایانی؛ دوربین حدود ۳ ثانیه دیرتر خاموش می‌شود.
+- لاگ کامل: فایل تازهٔ `boot_wait.log` (در بیدار شدن با ضربه: برنامهٔ منو کی و چرا شروع شد).
+
+### در v3.6
 - **تنظیمات بعد از آپدیت فریمور می‌مانند.** هر آپدیت فریمور (رسمی هم) حافظهٔ تنظیمات دوربین را پاک می‌کند. حالا دوربین تنظیمات منو، وای‌فای، زبان و لوگوهای دلخواه را در پوشهٔ `MAP\settings_backup` روی کارت نگه می‌دارد و بعد از آپدیت خودش برمی‌گرداند. از آپدیت بعدی کار می‌کند: نصب خود v3.6 هنوز یک بار تنظیمات را به پیش‌فرض برمی‌گرداند.
 - zip فریمور راهنماهای صفحهٔ وب، زبان‌ها، هات‌اسپات آیفون و لاگ کامل را هم دارد (فارسی).
 - **ذخیرهٔ لوگو:** خطای نوشتن حافظهٔ داخلی که کمی دیرتر می‌رسد هم دیده می‌شود و لوگو دوباره نوشته می‌شود.
@@ -74,7 +81,7 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, based on the o
 ### دانلود (صفحهٔ Releases)
 | فایل | چیست |
 |---|---|
-| `70mai-A800S-map-firmware-v3.6.zip` | فریمور: `FW_DR2800.bin` و `FORCEUPD.txt`، راهنمای نصب و راهنماها |
+| `70mai-A800S-map-firmware-v3.7.2.zip` | فریمور: `FW_DR2800.bin` و `FORCEUPD.txt`، راهنمای نصب و راهنماها |
 | `iran-map-1-z5-z15.zip` و `iran-map-2-z16.zip` | نقشهٔ آمادهٔ ایران و دوربین‌های کنترل سرعت (۱۱٬۱۹۶ دوربین) |
 | `russia-map-*.zip` | نقشهٔ آمادهٔ روسیه (دوربین‌ها از OpenStreetMap) |
 | `70mai-MapBuilder-windows.zip` | برنامهٔ ویندوز برای ساختن نقشهٔ هر کشور |
@@ -243,7 +250,14 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 - **A800S (DR2800) only.** Do not flash it on another model.
 - This is not official firmware; install it at your own risk. To go back, or if the camera no longer starts, flash the recovery file (the official firmware); see "Recovery".
 
-### New in v3.6
+### New in v3.7.2
+- **Starting the car right after a knock woke the camera** (for example opening the door and starting at once): the screen used to stay on the logo for the whole drive. Now the normal screen comes up; in this case picture and recording start about 20 seconds after power-on.
+- **The official firmware's own speed-camera sign and alert never show any more;** camera alerts and the sign come only from the map.
+- **Knock while parked:** the menu program starts only after the parking recording has begun, so the knock video is not saved as a normal video.
+- **Turning the car off:** the "entering parking mode" prompt plays in full, then the closing chime; the camera switches off about 3 seconds later than before.
+- Full log: new file `boot_wait.log` (on a knock wake: when and why the menu program started).
+
+### In v3.6
 - **Settings survive firmware updates.** Every firmware update (the official one too) erases the camera's settings memory. The camera now keeps its menu settings, Wi-Fi settings, language and custom logos in `MAP\settings_backup` on the card and puts them back by itself after an update. It works from the next update on: installing v3.6 itself still resets the settings once.
 - The firmware zip also has the guides for the web page, languages, iPhone hotspot and full log (in Persian).
 - **Saving the logo:** a write error from the internal memory that arrives a little late is now caught too, and the logo is written again.
@@ -291,7 +305,7 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 ### Downloads (Releases page)
 | File | What it is |
 |---|---|
-| `70mai-A800S-map-firmware-v3.6.zip` | The firmware: `FW_DR2800.bin` and `FORCEUPD.txt`, install guide and guides |
+| `70mai-A800S-map-firmware-v3.7.2.zip` | The firmware: `FW_DR2800.bin` and `FORCEUPD.txt`, install guide and guides |
 | `iran-map-1-z5-z15.zip`, `iran-map-2-z16.zip` | Ready map of Iran with its speed cameras (11,196) |
 | `russia-map-*.zip` | Ready map of Russia (cameras from OpenStreetMap) |
 | `70mai-MapBuilder-windows.zip` | Windows app that builds the map of any country |
@@ -458,7 +472,14 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 - **Только для A800S (DR2800).** Не прошивайте другую модель.
 - Прошивка неофициальная; устанавливайте на свой риск. Чтобы вернуться, или если камера больше не запускается, прошейте файл восстановления (официальная прошивка); см. «Восстановление».
 
-### Новое в v3.6
+### Новое в v3.7.2
+- **Запуск машины сразу после пробуждения камеры от удара** (например, открыли дверь и сразу завели): раньше экран до конца поездки оставался на логотипе. Теперь появляется обычный экран; в этом случае изображение и запись начинаются примерно через 20 секунд после включения.
+- **Собственный знак и оповещение о камерах официальной прошивки больше никогда не показываются;** оповещения и знак камер — только от карты.
+- **Удар на парковке:** программа меню запускается только после начала записи парковки, чтобы видео удара не сохранялось как обычное.
+- **Выключение машины:** сообщение «переход в режим парковки» звучит полностью, затем финальный сигнал; камера выключается примерно на 3 секунды позже.
+- Полный журнал: новый файл `boot_wait.log` (при пробуждении от удара: когда и почему запустилась программа меню).
+
+### В v3.6
 - **Настройки сохраняются после обновления прошивки.** Любое обновление прошивки (и официальное) стирает память настроек камеры. Теперь камера хранит настройки меню, Wi-Fi, язык и свои логотипы в `MAP\settings_backup` на карте памяти и сама возвращает их после обновления. Работает со следующего обновления: установка самой v3.6 ещё один раз сбросит настройки.
 - В архиве прошивки также есть инструкции по веб-странице, языкам, точке доступа iPhone и полному журналу (на персидском).
 - **Сохранение логотипа:** ошибка записи во внутреннюю память, которая приходит с небольшой задержкой, теперь тоже замечается, и логотип записывается заново.
@@ -506,7 +527,7 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 ### Загрузки (страница Releases)
 | Файл | Что это |
 |---|---|
-| `70mai-A800S-map-firmware-v3.6.zip` | Прошивка: `FW_DR2800.bin` и `FORCEUPD.txt`, инструкция по установке и руководства |
+| `70mai-A800S-map-firmware-v3.7.2.zip` | Прошивка: `FW_DR2800.bin` и `FORCEUPD.txt`, инструкция по установке и руководства |
 | `iran-map-1-z5-z15.zip`, `iran-map-2-z16.zip` | Готовая карта Ирана с камерами (11 196) |
 | `russia-map-*.zip` | Готовая карта России (камеры из OpenStreetMap) |
 | `70mai-MapBuilder-windows.zip` | Программа для Windows: карта любой страны |
