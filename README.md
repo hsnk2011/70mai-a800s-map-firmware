@@ -1,242 +1,17 @@
 # 70mai A800S Map Firmware
 
-**[فارسی](#fa) · [English](#en) · [Русский](#ru)**
+**[English](#en) · [فارسی](#fa) · [Русский](#ru)**
 
-An unofficial firmware for the **70mai A800S (DR2800)** dash cam, based on the official **2.2.31ww**. It adds an offline full-screen map on the camera's screen, smart speed-camera alerts on your own road, live traffic, a settings page, a web admin page for your phone, Persian / English / Russian everywhere, and a Windows app that builds the map of any country.
+An unofficial firmware for the **70mai A800S (DR2800)** dash cam, based on the official **2.2.31ww**. It adds an offline full-screen map on the camera's screen, offline turn-by-turn navigation with voice guidance, a compass, smart speed-camera alerts on your own road, live traffic, a settings page, a web admin page for your phone, English / Persian / Russian everywhere, and a Windows app that builds the map of any country.
 
 | | | |
 |---|---|---|
-| ![Camera alert](images/map-camera-alert.png) | ![Live traffic](images/map-live-traffic.png) | ![Overspeed](images/map-overspeed-en.png) |
-| ![Settings](images/map-settings-fa.png) | ![Settings in English](images/map-settings-en.png) | ![Overspeed in Russian](images/map-overspeed-ru.png) |
-| ![Web admin](images/web-admin.png) | ![Persian camera menu](images/menu-persian.png) | ![Map Builder](images/mapbuilder-window.png) |
-| ![Kaliningrad map built with Map Builder](images/mapbuilder-kaliningrad.png) | ![Moscow, the ready map of Russia](images/map-russia-moscow.png) | |
+| ![Route guidance at a highway exit](images/nav-guidance.png) | ![Route on the map](images/map-route.png) | ![Compass](images/compass.png) |
+| ![Speed-camera alert](images/map-camera-alert.png) | ![Overspeed](images/map-overspeed-en.png) | ![Map settings](images/map-settings-en.png) |
+| ![Web page: set a destination](images/web-navigate.png) | ![Web page: status](images/web-admin.png) | ![Map Builder](images/mapbuilder-window.png) |
+| ![Moscow: route on the ready map of Russia](images/map-russia-moscow-route.png) | ![Moscow: route guidance](images/nav-moscow.png) | ![Route guidance at a roundabout](images/nav-roundabout.png) |
 
-**Download:** [Releases](../../releases/latest) · firmware, ready maps (Iran, Russia), Map Builder for Windows. · **[Donate](#donate)**
-
----
-
-<a id="fa"></a>
-<div dir="rtl">
-
-## فارسی
-
-فریمور غیررسمی برای داشبورد کم **70mai A800S (DR2800)**، ساخته‌شده روی فریمور رسمی **2.2.31ww**. ضبط ویدیو دقیقاً مثل فریمور اصلی است؛ هر چه اضافه شده کنار آن کار می‌کند.
-
-### ⚠️ پیش از نصب بخوانید
-- فقط برای **A800S (DR2800)**. روی مدل دیگری فلش نکنید.
-- این فریمور رسمی نیست. با مسئولیت خودتان نصب کنید. برای برگشت یا وقتی دوربین بالا نمی‌آید، فایل بازیابی (فریمور رسمی) را فلش کنید؛ بخش «بازیابی» را ببینید.
-
-### تازه‌های v3.7.2
-- **روشن کردن ماشین درست بعد از بیدار شدن دوربین با ضربه** (مثلاً باز کردن در و بلافاصله استارت): قبلاً صفحه تا آخر رانندگی روی لوگو می‌ماند. حالا صفحه عادی می‌آید؛ در این حالت تصویر و ضبط حدود ۲۰ ثانیه بعد از روشن شدن شروع می‌شوند.
-- **علامت و هشدار دوربین سرعتِ خود فریمور اصلی دیگر هیچ‌وقت روی صفحه نمی‌آید**؛ هشدار و علامت دوربین فقط از نقشه است.
-- **ضربه در پارک:** برنامهٔ منو بعد از شروع ضبط پارک بالا می‌آید، تا ویدیوی ضربه به‌عنوان ویدیوی عادی ذخیره نشود.
-- **خاموش کردن ماشین:** پیام «ورود به حالت پارک» کامل پخش می‌شود و بعدش صدای زنگ پایانی؛ دوربین حدود ۳ ثانیه دیرتر خاموش می‌شود.
-- لاگ کامل: فایل تازهٔ `boot_wait.log` (در بیدار شدن با ضربه: برنامهٔ منو کی و چرا شروع شد).
-
-### در v3.6
-- **تنظیمات بعد از آپدیت فریمور می‌مانند.** هر آپدیت فریمور (رسمی هم) حافظهٔ تنظیمات دوربین را پاک می‌کند. حالا دوربین تنظیمات منو، وای‌فای، زبان و لوگوهای دلخواه را در پوشهٔ `MAP\settings_backup` روی کارت نگه می‌دارد و بعد از آپدیت خودش برمی‌گرداند. از آپدیت بعدی کار می‌کند: نصب خود v3.6 هنوز یک بار تنظیمات را به پیش‌فرض برمی‌گرداند.
-- zip فریمور راهنماهای صفحهٔ وب، زبان‌ها، هات‌اسپات آیفون و لاگ کامل را هم دارد (فارسی).
-- **ذخیرهٔ لوگو:** خطای نوشتن حافظهٔ داخلی که کمی دیرتر می‌رسد هم دیده می‌شود و لوگو دوباره نوشته می‌شود.
-- «شروع زودتر ضبط بعد از ضربه» (v3.5.1) برداشته شد: اثری نداشت، چون دوربین تا فهرست فایل‌های کارت را نخوانده (حدود ۶ ثانیه) ضبط را شروع نمی‌کند.
-
-### در v3.5.1
-**پارک**
-- **ضربه در پارک به‌عنوان ویدیوی پارک ذخیره می‌شود.** قبلاً دوربین گاهی بیدار شدن را روشن شدن عادی حساب می‌کرد و فیلم را کنار ویدیوهای عادی می‌گذاشت.
-- **تشخیص ضربه حساس‌تر است.** سطح‌های «ضبط ضربه در پارک»: زیاد = حساس‌ترین (ضربهٔ کوچک هم دوربین را بیدار می‌کند)، متوسط = خیلی حساس، کم = همان «زیاد» فریمور اصلی.
-- **ضبط بعد از ضربه زودتر شروع می‌شود:** دوربین دیگر منتظر بالا آمدن صفحه و منو نمی‌ماند.
-
-**فضای کارت** (گروه تازهٔ «فضای کارت» در صفحهٔ وب، و در صفحهٔ تنظیمات نقشه)
-- **سهم ویدیوی اضطراری:** ۵ / ۱۰ / ۱۶ / ۲۵ درصد کارت (۱۶ مثل فریمور اصلی).
-- **سهم ویدیوی پارک:** مشترک با ضبط عادی (مثل فریمور اصلی) یا سهم جدای ۵ / ۱۰ / ۲۰ درصد. با سهم جدا، رانندگی هیچ‌وقت ویدیوی پارک را پاک نمی‌کند.
-- **پاک شدن قدیمی‌ها وقتی سهم پر شد، یا نگه داشتن همه**، جدا برای اضطراری و پارک. با «نگه داشتن» هیچ ویدیوی قدیمیِ آن نوع پاک نمی‌شود؛ تا وقتی سهم پر است ویدیوهای تازه به‌عنوان ویدیوی عادی ذخیره می‌شوند و چیزی ضبط‌نشده نمی‌ماند.
-- باقی کارت برای ضبط عادی است. تغییرها همان لحظه اعمال می‌شوند.
-
-**پیام‌های صوتی و صفحهٔ وب**
-- **پیام‌های صوتی دوربین کار می‌کنند** («ورود به حالت پارک»، «ویدیوی پارک تازه»، صدای دکمه‌ها)؛ قبلاً هر آپدیت خاموششان می‌کرد. کلید روشن/خاموش در صفحهٔ وب ← تنظیمات سیستم. هشدارهای نقشه و دوربین سرعت به آن وابسته نیستند.
-- **تنظیمات صفحهٔ وب مثل منوی دوربین گروه‌بندی شده:** ویدیو، پایش پارک، فضای کارت، ADAS، دوربین سرعت و پلیس، نقشه و ترافیک، سیستم، لوگو، راه‌اندازی دوباره.
-- **دکمهٔ «ذخیرهٔ اضطراری»** در صفحهٔ وب، همان کار دکمهٔ اضطراری دوربین: فایل در حال ضبط از ابتدایش تا ۳۰ ثانیه بعد در پوشهٔ Event نگه داشته می‌شود.
-- هشدار و علامت دوربین سرعتِ خود فریمور اصلی دیگر کنار هشدارهای نقشه نمی‌آید.
-
-**زبان و لاگ**
-- **فارسی حالا جای چینی سنتی (繁體中文) است**؛ ترکی دوباره ترکی است.
-- **لاگ کامل** روی کارت (`MAP\logs\full`، برای هر روشن شدن یک پوشه): هر کاری که دوربین می‌کند با زمانش، برای گزارش مشکل. پیش‌فرض روشن؛ کلیدش در تنظیمات نقشه و صفحهٔ وب. رمز وای‌فای نوشته نمی‌شود.
-- اگر حافظهٔ داخلی دوربین موقع ذخیرهٔ لوگو خطای نوشتن بدهد، لوگو دوباره نوشته می‌شود.
-
-### در v2.5
-- **زبان پیش‌فرض انگلیسی:** اولین بار که دوربین با این نسخه روشن می‌شود، منو، پیام‌های صوتی، نقشه، هشدارها و صفحهٔ وب انگلیسی می‌شوند. این فقط یک بار انجام می‌شود؛ هر زبانی که بعد از آن انتخاب کنید می‌ماند، حتی بعد از به‌روزرسانی‌های بعدی.
-
-### در v2.4
-- **هشدارهای هوشمند رانندگی (ADAS):** کلید اصلی در صفحهٔ وب. در فریمور اصلی این کلید پیش‌فرض خاموش است و تا خاموش باشد، هشدار خروج از خط، نزدیکی به خودروی جلو و حرکت خودروی جلو کار نمی‌کنند، حتی اگر خودشان روشن نشان داده شوند. صفحهٔ وب نشان می‌دهد دوربین کالیبره شده یا نه؛ کالیبره کردن از منوی دوربین.
-- **telnet از صفحهٔ وب** روشن و خاموش می‌شود (برای عیب‌یابی؛ پیش‌فرض خاموش).
-- **تنظیمات پارک در صفحهٔ وب** اسم و توضیح روشن دارند: «پارک: دوربین تا صبح روشن بماند»، «ضبط ضربه در پارک» و «حساسیت ضربه در رانندگی».
-- **لوگو (از v2.3):** ذخیرهٔ لوگو روی بعضی دوربین‌ها خطای `File exists` می‌داد. حالا فایل لوگو درجا بازنویسی می‌شود و نتیجه در `MAP\logs\logo.log` نوشته می‌شود.
-
-### در v2.2
-- **وای‌فای:** منوی دوربین، تنظیمات نقشه و صفحهٔ وب حالت وای‌فای را همان لحظه عوض می‌کنند؛ چند فشار پشت سر هم فقط آخرینش اجرا می‌شود و منو دیگر گیر نمی‌کند. وضعیت (در حال تغییر، دنبال هات‌اسپات) در «اطلاعات دستگاه» و صفحهٔ وب.
-- **تنظیمات دوربین از صفحهٔ وب** دیگر با خاموش و روشن شدن برنمی‌گردند.
-- **بخش لوگو در صفحهٔ وب** دیده می‌شود (گوشی نسخهٔ قدیمی صفحه را از حافظه می‌خواند).
-- **ترافیک زنده** دوباره می‌آید: بلد کاشی‌ها را به CDN سوتون منتقل کرده بود.
-- **سازندهٔ نقشه** بعد از قطع شدن از همان جا ادامه می‌دهد.
-
-### دانلود (صفحهٔ Releases)
-| فایل | چیست |
-|---|---|
-| `70mai-A800S-map-firmware-v3.7.2.zip` | فریمور: `FW_DR2800.bin` و `FORCEUPD.txt`، راهنمای نصب و راهنماها |
-| `iran-map-1-z5-z15.zip` و `iran-map-2-z16.zip` | نقشهٔ آمادهٔ ایران و دوربین‌های کنترل سرعت (۱۱٬۱۹۶ دوربین) |
-| `russia-map-*.zip` | نقشهٔ آمادهٔ روسیه (دوربین‌ها از OpenStreetMap) |
-| `70mai-MapBuilder-windows.zip` | برنامهٔ ویندوز برای ساختن نقشهٔ هر کشور |
-| `70mai-A800S-official-2.2.31ww-recovery.zip` | فریمور رسمی 2.2.31ww برای بازیابی و برگشت |
-
-### مقایسه با فریمور اصلی
-| قابلیت | فریمور اصلی 2.2.31ww | این فریمور |
-|---|---|---|
-| ضبط ویدیو، ADAS، پایش پارک، اپ 70mai | ✅ | ✅ بدون تغییر |
-| نقشهٔ آفلاین تمام‌صفحه روی صفحهٔ دوربین | ❌ | ✅ با نگه داشتن دکمهٔ چپ |
-| نقشهٔ هر کشور | ❌ | ✅ با Map Builder ویندوز |
-| هشدار دوربین کنترل سرعت | ❌ پایگاه دوربین ندارد | ✅ فقط دوربین‌های جاده و جهت خودتان |
-| تابلوی سرعت مجاز و هشدار سرعت غیرمجاز | ❌ | ✅ |
-| ترافیک زنده و گزارش پلیس (ایران، از راه هات‌اسپات گوشی) | ❌ | ✅ |
-| زوم خودکار با سرعت | ❌ | ✅ |
-| صفحهٔ تنظیمات نقشه روی دوربین | ❌ | ✅ ۲۵ گزینه |
-| صفحهٔ مدیریت از مرورگر گوشی | ❌ فقط اپ | ✅ وضعیت، تنظیمات، پخش و دانلود ویدیو، لاگ |
-| یادآور استراحت | ❌ | ✅ |
-| زبان فارسی در منو و پیام‌های صوتی | ❌ | ✅ جای چینی سنتی |
-| زبان نقشه و هشدارها جدا از منو | ❌ | ✅ فارسی / English / Русский |
-| لوگوی روشن و خاموش شدن دلخواه | ❌ | ✅ هر عکسی، از صفحهٔ وب |
-| راه‌اندازی دوباره از منو | ❌ فقط دکمهٔ پاور | ✅ از نقشه و صفحهٔ وب |
-| وای‌فای | فقط AP برای اپ | AP یا اتصال به هات‌اسپات گوشی (STA)؛ تغییر از منو، نقشه یا صفحهٔ وب همان لحظه |
-| فرمت اجباری کارت وقتی فایل غیرویدیویی زیاد است | ❌ ضبط تا فرمت متوقف می‌شود | ✅ حذف شد؛ پوشهٔ نقشه مشکلی ندارد |
-| شروع دوبارهٔ ضبط بعد از پارک طولانی | گاهی شروع نمی‌شود | ✅ نگهبان ضبط |
-| حساسیت ضربه در پارک | معمولی | ✅ سطح‌های حساس‌تر |
-| سهم کارت برای ویدیوی اضطراری و پارک | ثابت: اضطراری ۱۶٪، پارک هم‌سهم ضبط عادی | ✅ قابل تنظیم؛ سهم جدا برای پارک؛ پاک شدن یا نگه داشتن قدیمی‌ها |
-| پیام‌های صوتی دوربین بعد از آپدیت | ❌ هر آپدیت خاموششان می‌کند | ✅ روشن، با کلید در صفحهٔ وب |
-| telnet روت بدون رمز | ⚠️ همیشه روشن | ✅ خاموش؛ روشن کردن از صفحهٔ وب |
-| اسکریپت `autorun_*.sh` از ریشهٔ کارت | ❌ | ✅ موقع روشن شدن اجرا می‌شود |
-| تنظیمات بعد از آپدیت فریمور | ❌ به پیش‌فرض برمی‌گردد | ✅ از پشتیبان روی کارت برمی‌گردد |
-| لاگ عیب‌یابی روی کارت | ❌ | ✅ `MAP\logs`، لاگ کامل در `MAP\logs\full` |
-
-### نصب
-1. **فریمور:** zip فریمور را باز کنید و `FW_DR2800.bin` و `FORCEUPD.txt` را در ریشهٔ کارت حافظه بگذارید. دوربین را با برق USB یا فندکی و **بدون زدن دکمه** روشن کنید. صفحهٔ به‌روزرسانی می‌آید و دوربین خودش دوباره روشن می‌شود.
-2. **نقشه:** همهٔ zipهای نقشهٔ کشورتان را در ریشهٔ کارت باز کنید تا پوشهٔ `MAP` ساخته شود (`MAP\z5_0.map`، …، `MAP\roads.bin`). اگر جا کم است، فایل‌های بزرگ‌ترین زوم (مثلاً `z16`) را نگذارید.
-3. دوربین را روشن کنید. حدود ۲۰ ثانیه بعد نقشه آماده است.
-
-### راهنمای قابلیت‌ها
-
-**نقشه و دکمه‌ها**
-- روی تصویر دوربین، **دکمهٔ چپ** (آیکن میکروفون) را حدود یک ثانیه نگه دارید تا نقشه بیاید. دوباره نگه دارید تا تصویر دوربین برگردد.
-- روی نقشه: دکمهٔ **دوم** بزرگ‌نمایی، دکمهٔ **سوم** کوچک‌نمایی، دکمهٔ **چهارم (OK)** صفحهٔ تنظیمات.
-- روی نقشه: موقعیت و جهت، سرعت، ساعت، نقطهٔ قرمز ضبط، دوربین‌ها (قرمز = سرعت، آبی = نظارتی) و اسم شهرها و خیابان‌ها.
-- اگر صفحه خاموش است، اول یک بار دکمه را کوتاه بزنید.
-
-**هشدار دوربین هوشمند**
-- فقط دوربین‌هایی که روی همان جاده و در جهت حرکت شما هستند. دوربین جادهٔ کناری یا لاین مخالف هشدار نمی‌دهد.
-- فاصلهٔ هشدار با سرعت تنظیم می‌شود: حدود ۲۰ ثانیه پیش از رسیدن (۲۵۰ تا ۸۰۰ متر)، در طول جاده.
-- هشدار فقط وقتی نقشه باز است کار می‌کند.
-
-**سرعت مجاز و سرعت غیرمجاز**
-- تابلوی گرد کنار سرعت، از محدودیت دوربین پیش رو یا از سرعت مجاز جاده در OpenStreetMap.
-- اگر ۳ ثانیه بیش از حد مجاز (به‌اضافهٔ تلرانس) بروید، کادر سرعت قرمز و چشمک‌زن می‌شود و صدای «سرعت غیرمجاز» پخش می‌شود.
-
-**ترافیک زنده و پلیس (فقط ایران)**
-- دوربین باید به هات‌اسپات گوشی وصل باشد (پایین‌تر: «وای‌فای»). خیابان‌ها به رنگ ترافیک کشیده می‌شوند، جادهٔ بسته خط‌چین است و گزارش پلیس با صدا اعلام می‌شود.
-- در این حالت اپ 70mai وصل نمی‌شود. مصرف اینترنت حدود ۲ مگابایت در ساعت است.
-
-**صفحهٔ تنظیمات نقشه** (روی نقشه دکمهٔ OK؛ بالا/پایین انتخاب، OK تغییر، دکمهٔ چپ برگشت)
-
-| تنظیم | کار | مقدارها |
-|---|---|---|
-| هشدار دوربین سرعت | روشن یا خاموش کردن هشدار دوربین‌ها | روشن / خاموش |
-| صدای هشدار دوربین | فقط تصویر، یا تصویر و صدا | روشن / خاموش |
-| زمان هشدار پیش از دوربین | چند ثانیه قبل از رسیدن | ۲۰ / ۳۰ / ۱۰ / ۱۵ ثانیه |
-| دوربین چراغ قرمز و نظارتی | هشدار برای دوربین‌های غیر از سرعت | خاموش / روشن |
-| هشدار سرعت غیرمجاز | کادر قرمز و صدا | روشن / خاموش |
-| تلرانس سرعت | چقدر بالاتر از حد مجاز هشدار بدهد | +۵ / +۱۰ / +۱۵ / ۰ km/h |
-| صدای سرعت در خیابان فرعی | صدای سرعت غیرمجاز وقتی محدودیت فقط از نقشه است | خاموش / روشن |
-| صدای گزارش پلیس | اعلام صوتی گزارش پلیس | روشن / خاموش |
-| فاصلهٔ هشدار پلیس | از چه فاصله‌ای | ۵۰۰ / ۸۰۰ / ۳۰۰ متر |
-| زوم شروع | زوم نقشه موقع باز شدن | ۱۲ تا ۱۶ |
-| زوم خودکار با سرعت | زیر ۴۰ km/h زوم ۱۶، تا ۸۰ زوم ۱۵، بالاتر ۱۴ | روشن / خاموش |
-| نمایش دوربین‌ها روی نقشه | نقطه‌های دوربین | روشن / خاموش |
-| ترافیک زنده | رنگ ترافیک روی خیابان‌ها | روشن / خاموش |
-| به‌روزرسانی ترافیک | هر چند دقیقه | ۵ / ۱۰ / ۲ دقیقه |
-| یادآور استراحت | بعد از چند دقیقه رانندگی پیوسته | ۱۲۰ / ۹۰ / ۱۸۰ / خاموش |
-| زبان نقشه و صداها | مثل منوی دوربین، یا یک زبان ثابت | مثل منو / فارسی / English / Русский |
-| پایش پارک تمام‌شب | خاموش شدن ۵ دقیقه بعد از پارک، یا تا صبح | خاموش / روشن |
-| شروع ضبط بعد از پارک | اگر ضبط خودش شروع نشد، شروعش کند | روشن / خاموش |
-| سهم ویدیوی اضطراری | چه مقدار از کارت فقط برای ویدیوهای اضطراری | ۱۶ / ۵ / ۱۰ / ۲۵٪ |
-| پاک کردن اضطراری قدیمی | وقتی سهم پر شد قدیمی‌ترین پاک شود، یا همه بمانند | روشن / خاموش |
-| سهم ویدیوی پارک | مشترک با ضبط عادی، یا سهم جدا | مشترک / ۵ / ۱۰ / ۲۰٪ |
-| پاک کردن پارک قدیمی | با سهم جدا: قدیمی‌ترین پاک شود، یا همه بمانند | روشن / خاموش |
-| حالت وای‌فای | اپ 70mai یا اینترنت هات‌اسپات | AP / STA (همان لحظه) |
-| لاگ کامل (عیب‌یابی) | همهٔ کارهای دوربین در `MAP\logs\full` | روشن / خاموش |
-| راه‌اندازی دوباره | ضبط بسته و دوربین دوباره روشن می‌شود | دو بار OK در ۵ ثانیه |
-| اطلاعات دستگاه | نسخه، GPS، وای‌فای، ترافیک، دوربین‌ها، حافظه، آدرس صفحهٔ وب | — |
-
-**صفحهٔ مدیریت از مرورگر گوشی**
-- به وای‌فای دوربین وصل شوید و `http://192.168.1.1/map/` را باز کنید. در حالت هات‌اسپات، آدرس در «اطلاعات دستگاه» نوشته شده.
-- وضعیت (سرعت، ضبط، GPS، کارت، وای‌فای)، همهٔ تنظیمات نقشه، تنظیمات مهم دوربین (با کلید ADAS، تنظیمات پارک، فضای کارت و پیام‌های صوتی؛ گروه‌بندی‌شده مثل منوی دوربین)، دکمهٔ «ذخیرهٔ اضطراری»، نام و رمز هات‌اسپات، telnet، پخش و دانلود ویدیوها، لاگ‌ها، لوگو، راه‌اندازی دوباره. زبان با دکمه‌های فا / EN / RU.
-- رمز ورود ندارد؛ هر کس به وای‌فای دوربین وصل باشد به آن دسترسی دارد. حذف فایل ندارد.
-
-**یادآور استراحت**
-- بعد از ۲ ساعت رانندگی پیوسته (قابل تغییر) پیام و صدای «کمی استراحت کنید»، و هر ۳۰ دقیقه تکرار. ۱۵ دقیقه توقف یعنی استراحت.
-
-**زبان‌ها**
-- پیش‌فرض انگلیسی است. زبان منو را در تنظیمات دوربین عوض کنید. «فارسی» جای «چینی سنتی» (繁體中文) در فهرست است. منو، پیام‌های صوتی دوربین، هشدارها، نقشه و صفحهٔ وب همه با آن عوض می‌شوند.
-- با «زبان نقشه و صداها» می‌توانید مثلاً منو را انگلیسی و نقشه و هشدارها را فارسی کنید.
-
-**لوگوی روشن و خاموش شدن**
-- صفحهٔ وب ← تنظیمات ← لوگو. هر عکسی از گوشی را انتخاب کنید؛ اندازه، چرخش و قالب خودکار درست می‌شود. «لوگوی پیش‌فرض» لوگوی 70mai را برمی‌گرداند.
-
-**وای‌فای و هات‌اسپات گوشی (`config.txt`)**
-- در ریشهٔ کارت فایل `config.txt` بسازید:
-  ```
-  wifi_mode=STA
-  wifi_sta_ssid=نام هات‌اسپات
-  wifi_sta_pass=رمز هات‌اسپات
-  wifi_sta_band=2.4G
-  wifi_sta_time_sync=1
-  ```
-- آیفون: Personal Hotspot ← Maximize Compatibility روشن. اسم هات‌اسپات بهتر است بدون فاصله و علامت باشد.
-- برای برگشت به اپ 70mai: `wifi_mode=AP`، یا از منو / صفحهٔ تنظیمات نقشه.
-
-**تنظیمات پیشرفته (`MAP\mapd.cfg`)**
-- `key = 139` دکمهٔ باز کردن نقشه (۱۰۳ دوم، ۱۰۸ سوم)، `zoom = 15`، `alert_s = 20`، `alert_min_m = 250`، `alert_max_m = 800`، `over_kmh = 5`، `over_s = 3`، `live = auto|off`، `live_refresh_s = 300`، `police_alert_m = 500`.
-- فایل خالی `MAP\mapd_off`: نقشه کاملاً خاموش. فایل خالی `MAP\live_off`: ترافیک زنده خاموش.
-
-**کارت حافظه**
-- دوربین دیگر به‌خاطر پوشهٔ `MAP` فرمت اجباری نمی‌خواهد. اگر خودتان از منو فرمت کنید، `MAP` هم پاک می‌شود و باید دوباره کپی کنید.
-
-**فضای کارت برای ویدیوی اضطراری و پارک** (صفحهٔ وب ← فضای کارت، یا تنظیمات نقشه)
-- فریمور اصلی ۱۶٪ کارت را به ویدیوی اضطراری می‌دهد و ویدیوهای پارک با ضبط عادی هم‌سهم‌اند، پس رانندگی قدیمی‌ترین ویدیوهای پارک را هم پاک می‌کند.
-- «سهم ویدیوی اضطراری»: ۵، ۱۰، ۱۶ یا ۲۵ درصد. «سهم ویدیوی پارک»: مشترک با عادی، یا سهم جدای ۵، ۱۰ یا ۲۰ درصد؛ با سهم جدا رانندگی هیچ‌وقت ویدیوی پارک را پاک نمی‌کند.
-- «پاک کردن ... قدیمی»: روشن = وقتی سهم پر شد قدیمی‌ترین پاک می‌شود؛ خاموش = هیچ‌کدام پاک نمی‌شود و تا سهم پر است ویدیوهای تازه به‌عنوان ویدیوی عادی ذخیره می‌شوند.
-- باقی کارت برای ضبط عادی است. تغییر همان لحظه اعمال می‌شود.
-
-**پارک**
-- سطح «ضبط ضربه در پارک» در این فریمور حساس‌تر است: زیاد = حساس‌ترین، متوسط = خیلی حساس، کم = همان «زیاد» فریمور اصلی. حساس‌تر یعنی بیدار شدن بیشتر (باد، کامیون، بستن در ماشین کناری) و مصرف بیشتر باتری.
-- ضربه‌ای که در ۵ دقیقهٔ اول بعد از خاموش کردن ماشین بیاید، مثل فریمور اصلی ویدیوی عادی ضبط می‌شود.
-
-**سازندهٔ نقشه (ویندوز)**
-- `70mai-MapBuilder.exe` را اجرا کنید (نصب لازم نیست). کشور یا منطقه، بیشترین زوم، زبان نام خیابان‌ها و کارت حافظه را انتخاب کنید و «ساختن نقشه» را بزنید.
-- آخرین دادهٔ OpenStreetMap دانلود، نقشه روی کامپیوتر ساخته و در `MAP` کارت نوشته می‌شود. دوربین‌های سرعت از OpenStreetMap می‌آیند.
-- کشورهای بزرگ (مثل روسیه) هم ساخته می‌شوند؛ چند ساعت طول می‌کشد و چند ده گیگابایت جای خالی روی کامپیوتر می‌خواهد. اگر کامپیوتر وسط کار خاموش شد، دوباره «ساختن نقشه» را بزنید: زوم‌های تمام‌شده نگه داشته می‌شوند.
-
-**پشتیبان تنظیمات**
-- دوربین تنظیمات منو، وای‌فای، زبان و لوگوهای دلخواه را در `MAP\settings_backup` روی کارت نگه می‌دارد (هر تغییر چند ثانیه بعد) و بعد از آپدیت فریمور خودش برمی‌گرداند. پشتیبان روی همان کارت است: با کارت دیگر یا بعد از پاک کردن `MAP` چیزی برنمی‌گردد.
-
-**بازیابی و برگشت به فریمور رسمی**
-- فایل `70mai-A800S-official-2.2.31ww-recovery.zip` فریمور رسمی 2.2.31ww برای بازیابی است.
-- روش: ویدیوهای لازم را بردارید؛ پوشهٔ `MAP`، `config.txt` و `autorun_*.sh` را از کارت پاک کنید، چون فریمور رسمی با بیش از ۵۰۰ مگابایت فایل غیرویدیویی فرمت می‌خواهد (بهتر: کارت را FAT32 فرمت کنید)؛ `FW_DR2800.bin` و `FORCEUPD.txt` را در ریشهٔ کارت بگذارید و دوربین را با برق USB یا فندکی و بدون زدن دکمه روشن کنید.
-- حتی وقتی دوربین دیگر بالا نمی‌آید هم کار می‌کند: این فریمور بوت‌لودر و کرنل رسمی را دست نمی‌زند و آپدیت از کارت پیش از سیستم اجرا می‌شود.
-- اگر بعدش منو چینی شد (فارسی جای چینی سنتی بود)، زبان را از منو عوض کنید.
-
-**لاگ و گزارش مشکل**
-- `MAP\logs` روی کارت: `mapd_NNN.log` (نقشه و هشدارها)، `live_NNN.log` (ترافیک)، `wifi.log`، `logo.log`، و لاگ کامل در `MAP\logs\full` (برای هر روشن شدن یک پوشه). برای گزارش مشکل همین پوشه را بفرستید.
-- گزارش مشکل: [Issues](../../issues) همین صفحه.
-
-**حمایت:** اگر این پروژه به کارتان آمد، می‌توانید با رمزارز [حمایت کنید](#donate).
-
-</div>
+**Download:** [Releases](../../releases/latest) · firmware, ready maps and navigation files (Iran, Russia), Map Builder for Windows. · **[Donate](#donate)**
 
 ---
 
@@ -250,7 +25,29 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 - **A800S (DR2800) only.** Do not flash it on another model.
 - This is not official firmware; install it at your own risk. To go back, or if the camera no longer starts, flash the recovery file (the official firmware); see "Recovery".
 
-### New in v3.7.2
+### New in v3.9.1
+**Navigation (offline, turn by turn)**
+- **Set a destination on the web page** (tab "Navigate"): search for a city, village, area, square, hospital and so on, paste a map link or coordinates, or pick a saved place (for example "Home", saved where the car stands) or a recent destination. The camera works out the route itself; no internet needed.
+- **Route guidance screen:** a big arrow for the next turn and the distance to it, your speed, the distance and time left, and the turn after it. It comes up by itself when a destination is set; the map comes back when you arrive.
+- **Turns:** left, right, slight left or right, highway exit left or right, keep left or right at a fork, roundabout with the exit number, U-turn. Turn restrictions from OpenStreetMap (no left turn and the like) are followed.
+- **Voice guidance** in English, Persian or Russian (the map language), also while the camera picture is on screen.
+- **Leave the route and a new one is found by itself.** The destination stays after the camera is switched off, until you arrive or cancel it.
+- The route line and the next turn show on the map too.
+- The card needs `MAP\route.bin`, `MAP\places.txt` and the voice clips in `MAP\nav`: ready for Iran and Russia on the Releases page; Map Builder makes them for any country.
+
+**Compass**
+- Heading up, the course in degrees and in words (North, North-east and so on), and the direction of the destination as the crow flies.
+- On the map, a **short press** of the left button switches map → route guidance (with a destination) → compass. Holding it still goes back to the camera picture.
+
+**Parking**
+- **Getting into the car after a knock woke the camera:** when the car (or the camera) is switched on within about 2.5 minutes, the clip of you getting in goes to the normal videos and the "new parking video" prompt does not play.
+
+**Map Builder**
+- Also makes the navigation files (route, place search, voice clips): box "Navigation files", on by default.
+- Downloads over several connections at once (4 by default, up to 8); from Geofabrik usually 2 to 3 times faster.
+- "Use a downloaded file (.osm.pbf)": builds from a file you already have, also on a PC without internet.
+
+### In v3.7.2
 - **Starting the car right after a knock woke the camera** (for example opening the door and starting at once): the screen used to stay on the logo for the whole drive. Now the normal screen comes up; in this case picture and recording start about 20 seconds after power-on.
 - **The official firmware's own speed-camera sign and alert never show any more;** camera alerts and the sign come only from the map.
 - **Knock while parked:** the menu program starts only after the parking recording has begun, so the knock video is not saved as a normal video.
@@ -305,9 +102,10 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 ### Downloads (Releases page)
 | File | What it is |
 |---|---|
-| `70mai-A800S-map-firmware-v3.7.2.zip` | The firmware: `FW_DR2800.bin` and `FORCEUPD.txt`, install guide and guides |
+| `70mai-A800S-map-firmware-v3.9.1.zip` | The firmware: `FW_DR2800.bin` and `FORCEUPD.txt`, install guide and guides |
 | `iran-map-1-z5-z15.zip`, `iran-map-2-z16.zip` | Ready map of Iran with its speed cameras (11,196) |
 | `russia-map-*.zip` | Ready map of Russia (cameras from OpenStreetMap) |
+| `iran-navigation.zip`, `russia-navigation.zip` | Navigation files for the ready maps: `MAP\route.bin` (routes), `MAP\places.txt` (place search), `MAP\nav` (voice clips) |
 | `70mai-MapBuilder-windows.zip` | Windows app that builds the map of any country |
 | `70mai-A800S-official-2.2.31ww-recovery.zip` | The official 2.2.31ww firmware, for recovery and going back |
 
@@ -317,6 +115,8 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 | Recording, ADAS, parking mode, 70mai app | ✅ | ✅ unchanged |
 | Offline full-screen map on the camera screen | ❌ | ✅ hold the left button |
 | Map of any country | ❌ | ✅ with the Windows Map Builder |
+| Offline turn-by-turn navigation with voice | ❌ | ✅ destination from the web page; Iran and Russia ready, any country with Map Builder |
+| Compass screen | ❌ | ✅ |
 | Speed-camera alerts | ❌ no camera database | ✅ only cameras on your road and in your direction |
 | Speed-limit sign and overspeed warning | ❌ | ✅ |
 | Live traffic and police reports (Iran, through a phone hotspot) | ❌ | ✅ |
@@ -332,6 +132,7 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 | Forced card format when there are many non-video files | ❌ recording stops until you format | ✅ removed; the map folder is fine |
 | Recording restarts after long parking | sometimes it doesn't | ✅ recording guard |
 | Parking knock sensitivity | standard | ✅ more sensitive levels |
+| Getting in after a knock woke the camera | ❌ saved as a parking video, "new parking video" prompt | ✅ goes to the normal videos, no prompt |
 | Card space for emergency and parking videos | fixed: emergency 16 %, parking shares normal recording's space | ✅ adjustable; parking can have its own share; overwrite or keep old videos |
 | Camera voice prompts after an update | ❌ every update turns them off | ✅ on, with a switch on the web page |
 | Root telnet without a password | ⚠️ always on | ✅ off; turn on from the web page |
@@ -342,7 +143,8 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 ### Install
 1. **Firmware:** unzip it and put `FW_DR2800.bin` and `FORCEUPD.txt` in the root of the memory card. Power the camera from USB or the car socket **without pressing any button**. The update screen appears and the camera restarts by itself.
 2. **Map:** unzip all the map zips of your country into the card root, so you get a `MAP` folder (`MAP\z5_0.map` … `MAP\roads.bin`). Short of space? Leave out the files of the highest zoom (e.g. `z16`).
-3. Turn the camera on. The map is ready about 20 seconds later.
+3. **Navigation:** unzip your country's navigation zip into the card root too (`MAP\route.bin`, `MAP\places.txt`, `MAP\nav`).
+4. Turn the camera on. The map is ready about 20 seconds later.
 
 ### Feature guide
 
@@ -351,6 +153,16 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 - On the map: **2nd** button zooms in, **3rd** zooms out, **4th (OK)** opens the settings.
 - Shown: position and heading, speed, clock, a red recording dot, cameras (red = speed, blue = surveillance), city and street names.
 - If the screen is off, press a button once first.
+- On the map, a **short press** of the left button switches map → route guidance (only with a destination) → compass.
+
+**Navigation**
+- Open the web page (see "Admin page"), tab **Navigate**. Search for a place by name, or paste a map link or coordinates (in Google Maps or another map app: share the place or copy its coordinates), and press **Go**. "Save where the car is now" keeps a place such as Home.
+- The route guidance screen comes up by itself: arrow and distance of the next turn, speed, distance and time left, and the turn after it. Voice guidance follows the map language.
+- Off the route, a new route is found by itself. **Cancel route** on the web page ends it; arriving ends it too.
+- Needs `MAP\route.bin`, `MAP\places.txt` and `MAP\nav` on the card (Releases page, or Map Builder). Without `places.txt` the search is off; links and coordinates still work.
+
+**Compass**
+- Short press on the map until the compass shows: heading up, course in degrees and words, and a dot for the destination's direction.
 
 **Smart camera alerts**
 - Only cameras on your road and in your direction; a camera on a side road or the opposite carriageway stays quiet.
@@ -439,11 +251,15 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 **Parking**
 - The levels of "Impact recording when parked" are more sensitive in this firmware: High = most sensitive, Medium = very sensitive, Low = the official firmware's High. More sensitive means more wake-ups (wind, trucks, a door next to you) and more battery use.
 - A knock in the first 5 minutes after you switch the car off is recorded as a normal video, as in the official firmware.
+- Getting in after a knock woke the camera: when the car or the camera is switched on within about 2.5 minutes, that clip goes to the normal videos and no "new parking video" prompt plays.
 
 **Map Builder (Windows)**
 - Run `70mai-MapBuilder.exe` (no install). Pick a country or region, the highest zoom, the street-name language and the memory card, then "Build the map".
 - It downloads the latest OpenStreetMap data, draws the map on the PC and writes it to `MAP` on the card. Speed cameras come from OpenStreetMap.
 - Big countries (like Russia) work too; they take hours and tens of GB of free space on the PC. If the PC turns off part way, press "Build the map" again: finished zoom levels are kept.
+- "Navigation files" (on by default) also writes `route.bin`, `places.txt` and the voice clips `MAP\nav`.
+- "Download connections" (4 by default, up to 8): Geofabrik sends each connection only about 0.2 to 0.4 MB/s, so several at once are faster. A stopped download goes on where it was.
+- "Use a downloaded file (.osm.pbf)": builds from an `.osm.pbf` you already have, also without internet. Keep the Geofabrik file name (e.g. `iran-latest.osm.pbf`) so the country is recognised.
 
 **Settings backup**
 - The camera keeps its menu settings, Wi-Fi settings, language and custom logos in `MAP\settings_backup` on the card (each change a few seconds later) and puts them back by itself after a firmware update. The backup is on that card: with another card, or after deleting `MAP`, nothing comes back.
@@ -462,6 +278,272 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 
 ---
 
+<a id="fa"></a>
+<div dir="rtl">
+
+## فارسی
+
+فریمور غیررسمی برای داشبورد کم **70mai A800S (DR2800)**، ساخته‌شده روی فریمور رسمی **2.2.31ww**. ضبط ویدیو دقیقاً مثل فریمور اصلی است؛ هر چه اضافه شده کنار آن کار می‌کند.
+
+### ⚠️ پیش از نصب بخوانید
+- فقط برای **A800S (DR2800)**. روی مدل دیگری فلش نکنید.
+- این فریمور رسمی نیست. با مسئولیت خودتان نصب کنید. برای برگشت یا وقتی دوربین بالا نمی‌آید، فایل بازیابی (فریمور رسمی) را فلش کنید؛ بخش «بازیابی» را ببینید.
+
+### تازه‌های v3.9.1
+**مسیریابی (آفلاین، پیچ به پیچ)**
+- **مقصد را در صفحهٔ وب بدهید** (زبانهٔ «مسیریابی»): نام شهر، روستا، محله، میدان، بیمارستان و… را جست‌وجو کنید، لینک نقشه یا مختصات را بچسبانید، یا یکی از مکان‌های ذخیره‌شده (مثلاً «خانه» که از جای فعلی خودرو ذخیره شده) یا مقصدهای اخیر را بزنید. مسیر را خود دوربین بدون اینترنت پیدا می‌کند.
+- **صفحهٔ راهنمای مسیر:** فلش بزرگ پیچ بعدی و فاصله تا آن، سرعت، مسافت و زمان مانده و پیچ بعد از آن. با دادن مقصد خودش باز می‌شود و بعد از رسیدن نقشه برمی‌گردد.
+- **نوع پیچ‌ها:** چپ، راست، کمی به چپ یا راست، خروجی سمت چپ یا راست بزرگراه، دوراهی، میدان با شمارهٔ خروجی، دور زدن. محدودیت‌های گردش OpenStreetMap (مثل گردش به چپ ممنوع) رعایت می‌شوند.
+- **راهنمای صوتی** به فارسی، انگلیسی یا روسی (زبان نقشه)، حتی وقتی تصویر دوربین روی صفحه است.
+- **اگر از مسیر بیرون بروید، مسیر تازه خودش پیدا می‌شود.** مقصد بعد از خاموش و روشن شدن دوربین می‌ماند تا برسید یا لغوش کنید.
+- خط مسیر و پیچ بعدی روی نقشه هم دیده می‌شوند.
+- روی کارت لازم است: `MAP\route.bin`، `MAP\places.txt` و صداهای راهنما در `MAP\nav`. برای ایران و روسیه آماده در صفحهٔ Releases است؛ برای هر کشور دیگر Map Builder می‌سازد.
+
+**قطب‌نما**
+- جهت حرکت بالای صفحه، درجه و جهت به کلمه (شمال، شمال‌شرقی و…)، و جهت مقصد در خط مستقیم.
+- روی نقشه، **فشار کوتاه** دکمهٔ چپ بین نقشه ← راهنمای مسیر (وقتی مقصد دارید) ← قطب‌نما می‌چرخد. نگه داشتن آن مثل قبل به تصویر دوربین برمی‌گردد.
+
+**پارک**
+- **سوار شدن بعد از بیدار شدن دوربین با ضربه:** اگر ماشین (یا دوربین) تا حدود ۲.۵ دقیقه بعد روشن شود، فیلم سوار شدن شما به ویدیوهای عادی می‌رود و پیام «ویدیوی پارک تازه» پخش نمی‌شود.
+
+**Map Builder**
+- فایل‌های مسیریابی (مسیر، جست‌وجوی مکان، صداهای راهنما) را هم می‌سازد: گزینهٔ «فایل‌های مسیریابی»، پیش‌فرض روشن.
+- دانلود با چند اتصال هم‌زمان (پیش‌فرض ۴، تا ۸)؛ از Geofabrik معمولاً ۲ تا ۳ برابر سریع‌تر.
+- «استفاده از فایل دانلودشده (.osm.pbf)»: ساختن نقشه از فایلی که خودتان دارید، حتی روی کامپیوتر بدون اینترنت.
+
+### در v3.7.2
+- **روشن کردن ماشین درست بعد از بیدار شدن دوربین با ضربه** (مثلاً باز کردن در و بلافاصله استارت): قبلاً صفحه تا آخر رانندگی روی لوگو می‌ماند. حالا صفحه عادی می‌آید؛ در این حالت تصویر و ضبط حدود ۲۰ ثانیه بعد از روشن شدن شروع می‌شوند.
+- **علامت و هشدار دوربین سرعتِ خود فریمور اصلی دیگر هیچ‌وقت روی صفحه نمی‌آید**؛ هشدار و علامت دوربین فقط از نقشه است.
+- **ضربه در پارک:** برنامهٔ منو بعد از شروع ضبط پارک بالا می‌آید، تا ویدیوی ضربه به‌عنوان ویدیوی عادی ذخیره نشود.
+- **خاموش کردن ماشین:** پیام «ورود به حالت پارک» کامل پخش می‌شود و بعدش صدای زنگ پایانی؛ دوربین حدود ۳ ثانیه دیرتر خاموش می‌شود.
+- لاگ کامل: فایل تازهٔ `boot_wait.log` (در بیدار شدن با ضربه: برنامهٔ منو کی و چرا شروع شد).
+
+### در v3.6
+- **تنظیمات بعد از آپدیت فریمور می‌مانند.** هر آپدیت فریمور (رسمی هم) حافظهٔ تنظیمات دوربین را پاک می‌کند. حالا دوربین تنظیمات منو، وای‌فای، زبان و لوگوهای دلخواه را در پوشهٔ `MAP\settings_backup` روی کارت نگه می‌دارد و بعد از آپدیت خودش برمی‌گرداند. از آپدیت بعدی کار می‌کند: نصب خود v3.6 هنوز یک بار تنظیمات را به پیش‌فرض برمی‌گرداند.
+- zip فریمور راهنماهای صفحهٔ وب، زبان‌ها، هات‌اسپات آیفون و لاگ کامل را هم دارد (فارسی).
+- **ذخیرهٔ لوگو:** خطای نوشتن حافظهٔ داخلی که کمی دیرتر می‌رسد هم دیده می‌شود و لوگو دوباره نوشته می‌شود.
+- «شروع زودتر ضبط بعد از ضربه» (v3.5.1) برداشته شد: اثری نداشت، چون دوربین تا فهرست فایل‌های کارت را نخوانده (حدود ۶ ثانیه) ضبط را شروع نمی‌کند.
+
+### در v3.5.1
+**پارک**
+- **ضربه در پارک به‌عنوان ویدیوی پارک ذخیره می‌شود.** قبلاً دوربین گاهی بیدار شدن را روشن شدن عادی حساب می‌کرد و فیلم را کنار ویدیوهای عادی می‌گذاشت.
+- **تشخیص ضربه حساس‌تر است.** سطح‌های «ضبط ضربه در پارک»: زیاد = حساس‌ترین (ضربهٔ کوچک هم دوربین را بیدار می‌کند)، متوسط = خیلی حساس، کم = همان «زیاد» فریمور اصلی.
+- **ضبط بعد از ضربه زودتر شروع می‌شود:** دوربین دیگر منتظر بالا آمدن صفحه و منو نمی‌ماند.
+
+**فضای کارت** (گروه تازهٔ «فضای کارت» در صفحهٔ وب، و در صفحهٔ تنظیمات نقشه)
+- **سهم ویدیوی اضطراری:** ۵ / ۱۰ / ۱۶ / ۲۵ درصد کارت (۱۶ مثل فریمور اصلی).
+- **سهم ویدیوی پارک:** مشترک با ضبط عادی (مثل فریمور اصلی) یا سهم جدای ۵ / ۱۰ / ۲۰ درصد. با سهم جدا، رانندگی هیچ‌وقت ویدیوی پارک را پاک نمی‌کند.
+- **پاک شدن قدیمی‌ها وقتی سهم پر شد، یا نگه داشتن همه**، جدا برای اضطراری و پارک. با «نگه داشتن» هیچ ویدیوی قدیمیِ آن نوع پاک نمی‌شود؛ تا وقتی سهم پر است ویدیوهای تازه به‌عنوان ویدیوی عادی ذخیره می‌شوند و چیزی ضبط‌نشده نمی‌ماند.
+- باقی کارت برای ضبط عادی است. تغییرها همان لحظه اعمال می‌شوند.
+
+**پیام‌های صوتی و صفحهٔ وب**
+- **پیام‌های صوتی دوربین کار می‌کنند** («ورود به حالت پارک»، «ویدیوی پارک تازه»، صدای دکمه‌ها)؛ قبلاً هر آپدیت خاموششان می‌کرد. کلید روشن/خاموش در صفحهٔ وب ← تنظیمات سیستم. هشدارهای نقشه و دوربین سرعت به آن وابسته نیستند.
+- **تنظیمات صفحهٔ وب مثل منوی دوربین گروه‌بندی شده:** ویدیو، پایش پارک، فضای کارت، ADAS، دوربین سرعت و پلیس، نقشه و ترافیک، سیستم، لوگو، راه‌اندازی دوباره.
+- **دکمهٔ «ذخیرهٔ اضطراری»** در صفحهٔ وب، همان کار دکمهٔ اضطراری دوربین: فایل در حال ضبط از ابتدایش تا ۳۰ ثانیه بعد در پوشهٔ Event نگه داشته می‌شود.
+- هشدار و علامت دوربین سرعتِ خود فریمور اصلی دیگر کنار هشدارهای نقشه نمی‌آید.
+
+**زبان و لاگ**
+- **فارسی حالا جای چینی سنتی (繁體中文) است**؛ ترکی دوباره ترکی است.
+- **لاگ کامل** روی کارت (`MAP\logs\full`، برای هر روشن شدن یک پوشه): هر کاری که دوربین می‌کند با زمانش، برای گزارش مشکل. پیش‌فرض روشن؛ کلیدش در تنظیمات نقشه و صفحهٔ وب. رمز وای‌فای نوشته نمی‌شود.
+- اگر حافظهٔ داخلی دوربین موقع ذخیرهٔ لوگو خطای نوشتن بدهد، لوگو دوباره نوشته می‌شود.
+
+### در v2.5
+- **زبان پیش‌فرض انگلیسی:** اولین بار که دوربین با این نسخه روشن می‌شود، منو، پیام‌های صوتی، نقشه، هشدارها و صفحهٔ وب انگلیسی می‌شوند. این فقط یک بار انجام می‌شود؛ هر زبانی که بعد از آن انتخاب کنید می‌ماند، حتی بعد از به‌روزرسانی‌های بعدی.
+
+### در v2.4
+- **هشدارهای هوشمند رانندگی (ADAS):** کلید اصلی در صفحهٔ وب. در فریمور اصلی این کلید پیش‌فرض خاموش است و تا خاموش باشد، هشدار خروج از خط، نزدیکی به خودروی جلو و حرکت خودروی جلو کار نمی‌کنند، حتی اگر خودشان روشن نشان داده شوند. صفحهٔ وب نشان می‌دهد دوربین کالیبره شده یا نه؛ کالیبره کردن از منوی دوربین.
+- **telnet از صفحهٔ وب** روشن و خاموش می‌شود (برای عیب‌یابی؛ پیش‌فرض خاموش).
+- **تنظیمات پارک در صفحهٔ وب** اسم و توضیح روشن دارند: «پارک: دوربین تا صبح روشن بماند»، «ضبط ضربه در پارک» و «حساسیت ضربه در رانندگی».
+- **لوگو (از v2.3):** ذخیرهٔ لوگو روی بعضی دوربین‌ها خطای `File exists` می‌داد. حالا فایل لوگو درجا بازنویسی می‌شود و نتیجه در `MAP\logs\logo.log` نوشته می‌شود.
+
+### در v2.2
+- **وای‌فای:** منوی دوربین، تنظیمات نقشه و صفحهٔ وب حالت وای‌فای را همان لحظه عوض می‌کنند؛ چند فشار پشت سر هم فقط آخرینش اجرا می‌شود و منو دیگر گیر نمی‌کند. وضعیت (در حال تغییر، دنبال هات‌اسپات) در «اطلاعات دستگاه» و صفحهٔ وب.
+- **تنظیمات دوربین از صفحهٔ وب** دیگر با خاموش و روشن شدن برنمی‌گردند.
+- **بخش لوگو در صفحهٔ وب** دیده می‌شود (گوشی نسخهٔ قدیمی صفحه را از حافظه می‌خواند).
+- **ترافیک زنده** دوباره می‌آید: بلد کاشی‌ها را به CDN سوتون منتقل کرده بود.
+- **سازندهٔ نقشه** بعد از قطع شدن از همان جا ادامه می‌دهد.
+
+### دانلود (صفحهٔ Releases)
+| فایل | چیست |
+|---|---|
+| `70mai-A800S-map-firmware-v3.9.1.zip` | فریمور: `FW_DR2800.bin` و `FORCEUPD.txt`، راهنمای نصب و راهنماها |
+| `iran-map-1-z5-z15.zip` و `iran-map-2-z16.zip` | نقشهٔ آمادهٔ ایران و دوربین‌های کنترل سرعت (۱۱٬۱۹۶ دوربین) |
+| `russia-map-*.zip` | نقشهٔ آمادهٔ روسیه (دوربین‌ها از OpenStreetMap) |
+| `iran-navigation.zip` و `russia-navigation.zip` | فایل‌های مسیریابی نقشه‌های آماده: `MAP\route.bin` (مسیر)، `MAP\places.txt` (جست‌وجوی مکان)، `MAP\nav` (صداهای راهنما) |
+| `70mai-MapBuilder-windows.zip` | برنامهٔ ویندوز برای ساختن نقشهٔ هر کشور |
+| `70mai-A800S-official-2.2.31ww-recovery.zip` | فریمور رسمی 2.2.31ww برای بازیابی و برگشت |
+
+### مقایسه با فریمور اصلی
+| قابلیت | فریمور اصلی 2.2.31ww | این فریمور |
+|---|---|---|
+| ضبط ویدیو، ADAS، پایش پارک، اپ 70mai | ✅ | ✅ بدون تغییر |
+| نقشهٔ آفلاین تمام‌صفحه روی صفحهٔ دوربین | ❌ | ✅ با نگه داشتن دکمهٔ چپ |
+| نقشهٔ هر کشور | ❌ | ✅ با Map Builder ویندوز |
+| مسیریابی آفلاین پیچ به پیچ با راهنمای صوتی | ❌ | ✅ مقصد از صفحهٔ وب؛ ایران و روسیه آماده، هر کشور با Map Builder |
+| صفحهٔ قطب‌نما | ❌ | ✅ |
+| هشدار دوربین کنترل سرعت | ❌ پایگاه دوربین ندارد | ✅ فقط دوربین‌های جاده و جهت خودتان |
+| تابلوی سرعت مجاز و هشدار سرعت غیرمجاز | ❌ | ✅ |
+| ترافیک زنده و گزارش پلیس (ایران، از راه هات‌اسپات گوشی) | ❌ | ✅ |
+| زوم خودکار با سرعت | ❌ | ✅ |
+| صفحهٔ تنظیمات نقشه روی دوربین | ❌ | ✅ ۲۵ گزینه |
+| صفحهٔ مدیریت از مرورگر گوشی | ❌ فقط اپ | ✅ وضعیت، تنظیمات، پخش و دانلود ویدیو، لاگ |
+| یادآور استراحت | ❌ | ✅ |
+| زبان فارسی در منو و پیام‌های صوتی | ❌ | ✅ جای چینی سنتی |
+| زبان نقشه و هشدارها جدا از منو | ❌ | ✅ فارسی / English / Русский |
+| لوگوی روشن و خاموش شدن دلخواه | ❌ | ✅ هر عکسی، از صفحهٔ وب |
+| راه‌اندازی دوباره از منو | ❌ فقط دکمهٔ پاور | ✅ از نقشه و صفحهٔ وب |
+| وای‌فای | فقط AP برای اپ | AP یا اتصال به هات‌اسپات گوشی (STA)؛ تغییر از منو، نقشه یا صفحهٔ وب همان لحظه |
+| فرمت اجباری کارت وقتی فایل غیرویدیویی زیاد است | ❌ ضبط تا فرمت متوقف می‌شود | ✅ حذف شد؛ پوشهٔ نقشه مشکلی ندارد |
+| شروع دوبارهٔ ضبط بعد از پارک طولانی | گاهی شروع نمی‌شود | ✅ نگهبان ضبط |
+| حساسیت ضربه در پارک | معمولی | ✅ سطح‌های حساس‌تر |
+| سوار شدن بعد از بیدار شدن با ضربه | ❌ ویدیوی پارک و پیام «ویدیوی پارک تازه» | ✅ به ویدیوهای عادی می‌رود، بدون پیام |
+| سهم کارت برای ویدیوی اضطراری و پارک | ثابت: اضطراری ۱۶٪، پارک هم‌سهم ضبط عادی | ✅ قابل تنظیم؛ سهم جدا برای پارک؛ پاک شدن یا نگه داشتن قدیمی‌ها |
+| پیام‌های صوتی دوربین بعد از آپدیت | ❌ هر آپدیت خاموششان می‌کند | ✅ روشن، با کلید در صفحهٔ وب |
+| telnet روت بدون رمز | ⚠️ همیشه روشن | ✅ خاموش؛ روشن کردن از صفحهٔ وب |
+| اسکریپت `autorun_*.sh` از ریشهٔ کارت | ❌ | ✅ موقع روشن شدن اجرا می‌شود |
+| تنظیمات بعد از آپدیت فریمور | ❌ به پیش‌فرض برمی‌گردد | ✅ از پشتیبان روی کارت برمی‌گردد |
+| لاگ عیب‌یابی روی کارت | ❌ | ✅ `MAP\logs`، لاگ کامل در `MAP\logs\full` |
+
+### نصب
+1. **فریمور:** zip فریمور را باز کنید و `FW_DR2800.bin` و `FORCEUPD.txt` را در ریشهٔ کارت حافظه بگذارید. دوربین را با برق USB یا فندکی و **بدون زدن دکمه** روشن کنید. صفحهٔ به‌روزرسانی می‌آید و دوربین خودش دوباره روشن می‌شود.
+2. **نقشه:** همهٔ zipهای نقشهٔ کشورتان را در ریشهٔ کارت باز کنید تا پوشهٔ `MAP` ساخته شود (`MAP\z5_0.map`، …، `MAP\roads.bin`). اگر جا کم است، فایل‌های بزرگ‌ترین زوم (مثلاً `z16`) را نگذارید.
+3. **مسیریابی:** zip مسیریابی کشورتان را هم در ریشهٔ کارت باز کنید (`MAP\route.bin`، `MAP\places.txt`، `MAP\nav`).
+4. دوربین را روشن کنید. حدود ۲۰ ثانیه بعد نقشه آماده است.
+
+### راهنمای قابلیت‌ها
+
+**نقشه و دکمه‌ها**
+- روی تصویر دوربین، **دکمهٔ چپ** (آیکن میکروفون) را حدود یک ثانیه نگه دارید تا نقشه بیاید. دوباره نگه دارید تا تصویر دوربین برگردد.
+- روی نقشه: دکمهٔ **دوم** بزرگ‌نمایی، دکمهٔ **سوم** کوچک‌نمایی، دکمهٔ **چهارم (OK)** صفحهٔ تنظیمات.
+- روی نقشه: موقعیت و جهت، سرعت، ساعت، نقطهٔ قرمز ضبط، دوربین‌ها (قرمز = سرعت، آبی = نظارتی) و اسم شهرها و خیابان‌ها.
+- اگر صفحه خاموش است، اول یک بار دکمه را کوتاه بزنید.
+- روی نقشه، **فشار کوتاه** دکمهٔ چپ بین نقشه ← راهنمای مسیر (فقط وقتی مقصد دارید) ← قطب‌نما می‌چرخد.
+
+**مسیریابی**
+- صفحهٔ وب را باز کنید (بخش «صفحهٔ مدیریت»)، زبانهٔ **مسیریابی**. مکان را با نامش جست‌وجو کنید، یا لینک نقشه یا مختصات را بچسبانید (در گوگل‌مپ، نشان، بلد و…: مکان را «اشتراک» یا «کپی مختصات» کنید) و **برو** را بزنید. با «ذخیرهٔ جای فعلی خودرو» مکانی مثل خانه را نگه دارید.
+- صفحهٔ راهنمای مسیر خودش باز می‌شود: فلش و فاصلهٔ پیچ بعدی، سرعت، مسافت و زمان مانده و پیچ بعد از آن. راهنمای صوتی به زبان نقشه است.
+- اگر از مسیر بیرون بروید، مسیر تازه خودش پیدا می‌شود. با **لغو مسیر** در صفحهٔ وب یا رسیدن به مقصد تمام می‌شود.
+- روی کارت `MAP\route.bin`، `MAP\places.txt` و `MAP\nav` لازم است (صفحهٔ Releases یا Map Builder). بدون `places.txt` جست‌وجوی نام کار نمی‌کند ولی لینک و مختصات کار می‌کنند.
+
+**قطب‌نما**
+- روی نقشه با فشار کوتاه تا قطب‌نما بیاید: جهت حرکت بالای صفحه، درجه و جهت به کلمه، و نقطهٔ جهت مقصد.
+
+**هشدار دوربین هوشمند**
+- فقط دوربین‌هایی که روی همان جاده و در جهت حرکت شما هستند. دوربین جادهٔ کناری یا لاین مخالف هشدار نمی‌دهد.
+- فاصلهٔ هشدار با سرعت تنظیم می‌شود: حدود ۲۰ ثانیه پیش از رسیدن (۲۵۰ تا ۸۰۰ متر)، در طول جاده.
+- هشدار فقط وقتی نقشه باز است کار می‌کند.
+
+**سرعت مجاز و سرعت غیرمجاز**
+- تابلوی گرد کنار سرعت، از محدودیت دوربین پیش رو یا از سرعت مجاز جاده در OpenStreetMap.
+- اگر ۳ ثانیه بیش از حد مجاز (به‌اضافهٔ تلرانس) بروید، کادر سرعت قرمز و چشمک‌زن می‌شود و صدای «سرعت غیرمجاز» پخش می‌شود.
+
+**ترافیک زنده و پلیس (فقط ایران)**
+- دوربین باید به هات‌اسپات گوشی وصل باشد (پایین‌تر: «وای‌فای»). خیابان‌ها به رنگ ترافیک کشیده می‌شوند، جادهٔ بسته خط‌چین است و گزارش پلیس با صدا اعلام می‌شود.
+- در این حالت اپ 70mai وصل نمی‌شود. مصرف اینترنت حدود ۲ مگابایت در ساعت است.
+
+**صفحهٔ تنظیمات نقشه** (روی نقشه دکمهٔ OK؛ بالا/پایین انتخاب، OK تغییر، دکمهٔ چپ برگشت)
+
+| تنظیم | کار | مقدارها |
+|---|---|---|
+| هشدار دوربین سرعت | روشن یا خاموش کردن هشدار دوربین‌ها | روشن / خاموش |
+| صدای هشدار دوربین | فقط تصویر، یا تصویر و صدا | روشن / خاموش |
+| زمان هشدار پیش از دوربین | چند ثانیه قبل از رسیدن | ۲۰ / ۳۰ / ۱۰ / ۱۵ ثانیه |
+| دوربین چراغ قرمز و نظارتی | هشدار برای دوربین‌های غیر از سرعت | خاموش / روشن |
+| هشدار سرعت غیرمجاز | کادر قرمز و صدا | روشن / خاموش |
+| تلرانس سرعت | چقدر بالاتر از حد مجاز هشدار بدهد | +۵ / +۱۰ / +۱۵ / ۰ km/h |
+| صدای سرعت در خیابان فرعی | صدای سرعت غیرمجاز وقتی محدودیت فقط از نقشه است | خاموش / روشن |
+| صدای گزارش پلیس | اعلام صوتی گزارش پلیس | روشن / خاموش |
+| فاصلهٔ هشدار پلیس | از چه فاصله‌ای | ۵۰۰ / ۸۰۰ / ۳۰۰ متر |
+| زوم شروع | زوم نقشه موقع باز شدن | ۱۲ تا ۱۶ |
+| زوم خودکار با سرعت | زیر ۴۰ km/h زوم ۱۶، تا ۸۰ زوم ۱۵، بالاتر ۱۴ | روشن / خاموش |
+| نمایش دوربین‌ها روی نقشه | نقطه‌های دوربین | روشن / خاموش |
+| ترافیک زنده | رنگ ترافیک روی خیابان‌ها | روشن / خاموش |
+| به‌روزرسانی ترافیک | هر چند دقیقه | ۵ / ۱۰ / ۲ دقیقه |
+| یادآور استراحت | بعد از چند دقیقه رانندگی پیوسته | ۱۲۰ / ۹۰ / ۱۸۰ / خاموش |
+| زبان نقشه و صداها | مثل منوی دوربین، یا یک زبان ثابت | مثل منو / فارسی / English / Русский |
+| پایش پارک تمام‌شب | خاموش شدن ۵ دقیقه بعد از پارک، یا تا صبح | خاموش / روشن |
+| شروع ضبط بعد از پارک | اگر ضبط خودش شروع نشد، شروعش کند | روشن / خاموش |
+| سهم ویدیوی اضطراری | چه مقدار از کارت فقط برای ویدیوهای اضطراری | ۱۶ / ۵ / ۱۰ / ۲۵٪ |
+| پاک کردن اضطراری قدیمی | وقتی سهم پر شد قدیمی‌ترین پاک شود، یا همه بمانند | روشن / خاموش |
+| سهم ویدیوی پارک | مشترک با ضبط عادی، یا سهم جدا | مشترک / ۵ / ۱۰ / ۲۰٪ |
+| پاک کردن پارک قدیمی | با سهم جدا: قدیمی‌ترین پاک شود، یا همه بمانند | روشن / خاموش |
+| حالت وای‌فای | اپ 70mai یا اینترنت هات‌اسپات | AP / STA (همان لحظه) |
+| لاگ کامل (عیب‌یابی) | همهٔ کارهای دوربین در `MAP\logs\full` | روشن / خاموش |
+| راه‌اندازی دوباره | ضبط بسته و دوربین دوباره روشن می‌شود | دو بار OK در ۵ ثانیه |
+| اطلاعات دستگاه | نسخه، GPS، وای‌فای، ترافیک، دوربین‌ها، حافظه، آدرس صفحهٔ وب | — |
+
+**صفحهٔ مدیریت از مرورگر گوشی**
+- به وای‌فای دوربین وصل شوید و `http://192.168.1.1/map/` را باز کنید. در حالت هات‌اسپات، آدرس در «اطلاعات دستگاه» نوشته شده.
+- وضعیت (سرعت، ضبط، GPS، کارت، وای‌فای)، همهٔ تنظیمات نقشه، تنظیمات مهم دوربین (با کلید ADAS، تنظیمات پارک، فضای کارت و پیام‌های صوتی؛ گروه‌بندی‌شده مثل منوی دوربین)، دکمهٔ «ذخیرهٔ اضطراری»، نام و رمز هات‌اسپات، telnet، پخش و دانلود ویدیوها، لاگ‌ها، لوگو، راه‌اندازی دوباره. زبان با دکمه‌های فا / EN / RU.
+- رمز ورود ندارد؛ هر کس به وای‌فای دوربین وصل باشد به آن دسترسی دارد. حذف فایل ندارد.
+
+**یادآور استراحت**
+- بعد از ۲ ساعت رانندگی پیوسته (قابل تغییر) پیام و صدای «کمی استراحت کنید»، و هر ۳۰ دقیقه تکرار. ۱۵ دقیقه توقف یعنی استراحت.
+
+**زبان‌ها**
+- پیش‌فرض انگلیسی است. زبان منو را در تنظیمات دوربین عوض کنید. «فارسی» جای «چینی سنتی» (繁體中文) در فهرست است. منو، پیام‌های صوتی دوربین، هشدارها، نقشه و صفحهٔ وب همه با آن عوض می‌شوند.
+- با «زبان نقشه و صداها» می‌توانید مثلاً منو را انگلیسی و نقشه و هشدارها را فارسی کنید.
+
+**لوگوی روشن و خاموش شدن**
+- صفحهٔ وب ← تنظیمات ← لوگو. هر عکسی از گوشی را انتخاب کنید؛ اندازه، چرخش و قالب خودکار درست می‌شود. «لوگوی پیش‌فرض» لوگوی 70mai را برمی‌گرداند.
+
+**وای‌فای و هات‌اسپات گوشی (`config.txt`)**
+- در ریشهٔ کارت فایل `config.txt` بسازید:
+  ```
+  wifi_mode=STA
+  wifi_sta_ssid=نام هات‌اسپات
+  wifi_sta_pass=رمز هات‌اسپات
+  wifi_sta_band=2.4G
+  wifi_sta_time_sync=1
+  ```
+- آیفون: Personal Hotspot ← Maximize Compatibility روشن. اسم هات‌اسپات بهتر است بدون فاصله و علامت باشد.
+- برای برگشت به اپ 70mai: `wifi_mode=AP`، یا از منو / صفحهٔ تنظیمات نقشه.
+
+**تنظیمات پیشرفته (`MAP\mapd.cfg`)**
+- `key = 139` دکمهٔ باز کردن نقشه (۱۰۳ دوم، ۱۰۸ سوم)، `zoom = 15`، `alert_s = 20`، `alert_min_m = 250`، `alert_max_m = 800`، `over_kmh = 5`، `over_s = 3`، `live = auto|off`، `live_refresh_s = 300`، `police_alert_m = 500`.
+- فایل خالی `MAP\mapd_off`: نقشه کاملاً خاموش. فایل خالی `MAP\live_off`: ترافیک زنده خاموش.
+
+**کارت حافظه**
+- دوربین دیگر به‌خاطر پوشهٔ `MAP` فرمت اجباری نمی‌خواهد. اگر خودتان از منو فرمت کنید، `MAP` هم پاک می‌شود و باید دوباره کپی کنید.
+
+**فضای کارت برای ویدیوی اضطراری و پارک** (صفحهٔ وب ← فضای کارت، یا تنظیمات نقشه)
+- فریمور اصلی ۱۶٪ کارت را به ویدیوی اضطراری می‌دهد و ویدیوهای پارک با ضبط عادی هم‌سهم‌اند، پس رانندگی قدیمی‌ترین ویدیوهای پارک را هم پاک می‌کند.
+- «سهم ویدیوی اضطراری»: ۵، ۱۰، ۱۶ یا ۲۵ درصد. «سهم ویدیوی پارک»: مشترک با عادی، یا سهم جدای ۵، ۱۰ یا ۲۰ درصد؛ با سهم جدا رانندگی هیچ‌وقت ویدیوی پارک را پاک نمی‌کند.
+- «پاک کردن ... قدیمی»: روشن = وقتی سهم پر شد قدیمی‌ترین پاک می‌شود؛ خاموش = هیچ‌کدام پاک نمی‌شود و تا سهم پر است ویدیوهای تازه به‌عنوان ویدیوی عادی ذخیره می‌شوند.
+- باقی کارت برای ضبط عادی است. تغییر همان لحظه اعمال می‌شود.
+
+**پارک**
+- سطح «ضبط ضربه در پارک» در این فریمور حساس‌تر است: زیاد = حساس‌ترین، متوسط = خیلی حساس، کم = همان «زیاد» فریمور اصلی. حساس‌تر یعنی بیدار شدن بیشتر (باد، کامیون، بستن در ماشین کناری) و مصرف بیشتر باتری.
+- ضربه‌ای که در ۵ دقیقهٔ اول بعد از خاموش کردن ماشین بیاید، مثل فریمور اصلی ویدیوی عادی ضبط می‌شود.
+- سوار شدن بعد از بیدار شدن دوربین با ضربه: اگر ماشین یا دوربین تا حدود ۲.۵ دقیقه بعد روشن شود، آن فیلم به ویدیوهای عادی می‌رود و پیام «ویدیوی پارک تازه» پخش نمی‌شود.
+
+**سازندهٔ نقشه (ویندوز)**
+- `70mai-MapBuilder.exe` را اجرا کنید (نصب لازم نیست). کشور یا منطقه، بیشترین زوم، زبان نام خیابان‌ها و کارت حافظه را انتخاب کنید و «ساختن نقشه» را بزنید.
+- آخرین دادهٔ OpenStreetMap دانلود، نقشه روی کامپیوتر ساخته و در `MAP` کارت نوشته می‌شود. دوربین‌های سرعت از OpenStreetMap می‌آیند.
+- کشورهای بزرگ (مثل روسیه) هم ساخته می‌شوند؛ چند ساعت طول می‌کشد و چند ده گیگابایت جای خالی روی کامپیوتر می‌خواهد. اگر کامپیوتر وسط کار خاموش شد، دوباره «ساختن نقشه» را بزنید: زوم‌های تمام‌شده نگه داشته می‌شوند.
+- «فایل‌های مسیریابی» (پیش‌فرض روشن) `route.bin`، `places.txt` و صداهای راهنمای `MAP\nav` را هم می‌نویسد.
+- «اتصال‌های هم‌زمان دانلود» (پیش‌فرض ۴، تا ۸): Geofabrik به هر اتصال فقط حدود ۰.۲ تا ۰.۴ مگابایت در ثانیه می‌دهد، پس چند اتصال با هم سریع‌ترند. دانلود قطع‌شده از همان‌جا ادامه پیدا می‌کند.
+- «استفاده از فایل دانلودشده (.osm.pbf)»: نقشه را از فایل `.osm.pbf` که خودتان دارید می‌سازد، حتی بدون اینترنت. نام فایل Geofabrik را نگه دارید (مثلاً `iran-latest.osm.pbf`) تا کشور شناخته شود.
+
+**پشتیبان تنظیمات**
+- دوربین تنظیمات منو، وای‌فای، زبان و لوگوهای دلخواه را در `MAP\settings_backup` روی کارت نگه می‌دارد (هر تغییر چند ثانیه بعد) و بعد از آپدیت فریمور خودش برمی‌گرداند. پشتیبان روی همان کارت است: با کارت دیگر یا بعد از پاک کردن `MAP` چیزی برنمی‌گردد.
+
+**بازیابی و برگشت به فریمور رسمی**
+- فایل `70mai-A800S-official-2.2.31ww-recovery.zip` فریمور رسمی 2.2.31ww برای بازیابی است.
+- روش: ویدیوهای لازم را بردارید؛ پوشهٔ `MAP`، `config.txt` و `autorun_*.sh` را از کارت پاک کنید، چون فریمور رسمی با بیش از ۵۰۰ مگابایت فایل غیرویدیویی فرمت می‌خواهد (بهتر: کارت را FAT32 فرمت کنید)؛ `FW_DR2800.bin` و `FORCEUPD.txt` را در ریشهٔ کارت بگذارید و دوربین را با برق USB یا فندکی و بدون زدن دکمه روشن کنید.
+- حتی وقتی دوربین دیگر بالا نمی‌آید هم کار می‌کند: این فریمور بوت‌لودر و کرنل رسمی را دست نمی‌زند و آپدیت از کارت پیش از سیستم اجرا می‌شود.
+- اگر بعدش منو چینی شد (فارسی جای چینی سنتی بود)، زبان را از منو عوض کنید.
+
+**لاگ و گزارش مشکل**
+- `MAP\logs` روی کارت: `mapd_NNN.log` (نقشه و هشدارها)، `live_NNN.log` (ترافیک)، `wifi.log`، `logo.log`، و لاگ کامل در `MAP\logs\full` (برای هر روشن شدن یک پوشه). برای گزارش مشکل همین پوشه را بفرستید.
+- گزارش مشکل: [Issues](../../issues) همین صفحه.
+
+**حمایت:** اگر این پروژه به کارتان آمد، می‌توانید با رمزارز [حمایت کنید](#donate).
+
+</div>
+
+---
+
 <a id="ru"></a>
 
 ## Русский
@@ -472,7 +554,29 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 - **Только для A800S (DR2800).** Не прошивайте другую модель.
 - Прошивка неофициальная; устанавливайте на свой риск. Чтобы вернуться, или если камера больше не запускается, прошейте файл восстановления (официальная прошивка); см. «Восстановление».
 
-### Новое в v3.7.2
+### Новое в v3.9.1
+**Навигация (офлайн, с подсказками на каждом повороте)**
+- **Пункт назначения задаётся на веб-странице** (вкладка «Маршрут»): поиск города, села, района, площади, больницы и т. п., вставка ссылки на карту или координат, сохранённые места (например «Дом», сохранённый там, где стоит машина) и недавние пункты. Маршрут камера строит сама, без интернета.
+- **Экран ведения по маршруту:** большая стрелка следующего манёвра и расстояние до него, скорость, оставшиеся расстояние и время, и манёвр после него. Появляется сам, когда задан пункт назначения; по прибытии возвращается карта.
+- **Манёвры:** налево, направо, плавно налево или направо, съезд с магистрали налево или направо, держитесь левее или правее на развилке, круговое движение с номером съезда, разворот. Запреты поворотов из OpenStreetMap соблюдаются.
+- **Голосовые подсказки** на русском, английском или персидском (язык карты), даже когда на экране изображение камеры.
+- **Съехали с маршрута — новый строится сам.** Пункт назначения сохраняется после выключения камеры, пока вы не приедете или не отмените его.
+- Линия маршрута и следующий манёвр видны и на карте.
+- На карте памяти нужны `MAP\route.bin`, `MAP\places.txt` и голосовые подсказки в `MAP\nav`: для Ирана и России готовы на странице Releases; для любой страны их делает Map Builder.
+
+**Компас**
+- Направление движения вверху, курс в градусах и словами (С, СВ и т. д.) и направление на пункт назначения по прямой.
+- На карте **короткое нажатие** левой кнопки переключает карта → ведение по маршруту (если задан пункт назначения) → компас. Удержание по-прежнему возвращает изображение камеры.
+
+**Парковка**
+- **Посадка в машину после пробуждения камеры от удара:** если машина (или камера) включается в течение примерно 2,5 минут, ролик с вашей посадкой уходит в обычные видео, и сообщение «новое видео парковки» не звучит.
+
+**Map Builder**
+- Делает и файлы навигации (маршруты, поиск мест, голосовые подсказки): флажок «Файлы навигации», включён по умолчанию.
+- Загрузка в несколько соединений (по умолчанию 4, до 8); с Geofabrik обычно в 2–3 раза быстрее.
+- «Взять скачанный файл (.osm.pbf)»: сборка из уже скачанного файла, в том числе на компьютере без интернета.
+
+### В v3.7.2
 - **Запуск машины сразу после пробуждения камеры от удара** (например, открыли дверь и сразу завели): раньше экран до конца поездки оставался на логотипе. Теперь появляется обычный экран; в этом случае изображение и запись начинаются примерно через 20 секунд после включения.
 - **Собственный знак и оповещение о камерах официальной прошивки больше никогда не показываются;** оповещения и знак камер — только от карты.
 - **Удар на парковке:** программа меню запускается только после начала записи парковки, чтобы видео удара не сохранялось как обычное.
@@ -527,9 +631,10 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 ### Загрузки (страница Releases)
 | Файл | Что это |
 |---|---|
-| `70mai-A800S-map-firmware-v3.7.2.zip` | Прошивка: `FW_DR2800.bin` и `FORCEUPD.txt`, инструкция по установке и руководства |
+| `70mai-A800S-map-firmware-v3.9.1.zip` | Прошивка: `FW_DR2800.bin` и `FORCEUPD.txt`, инструкция по установке и руководства |
 | `iran-map-1-z5-z15.zip`, `iran-map-2-z16.zip` | Готовая карта Ирана с камерами (11 196) |
 | `russia-map-*.zip` | Готовая карта России (камеры из OpenStreetMap) |
+| `iran-navigation.zip`, `russia-navigation.zip` | Файлы навигации для готовых карт: `MAP\route.bin` (маршруты), `MAP\places.txt` (поиск мест), `MAP\nav` (голосовые подсказки) |
 | `70mai-MapBuilder-windows.zip` | Программа для Windows: карта любой страны |
 | `70mai-A800S-official-2.2.31ww-recovery.zip` | Официальная прошивка 2.2.31ww для восстановления и возврата |
 
@@ -539,6 +644,8 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 | Запись, ADAS, парковочный режим, приложение 70mai | ✅ | ✅ без изменений |
 | Офлайн-карта на весь экран камеры | ❌ | ✅ удерживайте левую кнопку |
 | Карта любой страны | ❌ | ✅ с Map Builder для Windows |
+| Офлайн-навигация с голосовыми подсказками | ❌ | ✅ пункт назначения с веб-страницы; Иран и Россия готовы, любая страна через Map Builder |
+| Экран компаса | ❌ | ✅ |
 | Оповещения о камерах скорости | ❌ нет базы камер | ✅ только камеры на вашей дороге и в вашем направлении |
 | Знак ограничения скорости и предупреждение о превышении | ❌ | ✅ |
 | Пробки и сообщения о полиции (Иран, через точку доступа телефона) | ❌ | ✅ |
@@ -554,6 +661,7 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 | Принудительное форматирование карты при большом объёме не-видео файлов | ❌ запись стоит до форматирования | ✅ убрано; папка карты не мешает |
 | Запись после долгой стоянки | иногда не начинается | ✅ страж записи |
 | Чувствительность к ударам на стоянке | обычная | ✅ более чувствительные уровни |
+| Посадка в машину после пробуждения от удара | ❌ видео парковки и сообщение «новое видео парковки» | ✅ уходит в обычные видео, без сообщения |
 | Место на карте для экстренных видео и парковки | фиксировано: экстренные 16 %, парковка делит место с обычной записью | ✅ настраивается; своя доля для парковки; стирать или хранить старые видео |
 | Голосовые сообщения камеры после обновления | ❌ каждое обновление их выключает | ✅ включены, переключатель на странице управления |
 | Root telnet без пароля | ⚠️ всегда включён | ✅ выключен; включается со страницы управления |
@@ -564,7 +672,8 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 ### Установка
 1. **Прошивка:** распакуйте архив и положите `FW_DR2800.bin` и `FORCEUPD.txt` в корень карты памяти. Включите камеру от USB или прикуривателя **не нажимая кнопок**. Появится экран обновления, и камера перезапустится сама.
 2. **Карта:** распакуйте все архивы карты вашей страны в корень карты памяти, чтобы появилась папка `MAP` (`MAP\z5_0.map` … `MAP\roads.bin`). Мало места? Не копируйте файлы самого крупного масштаба (например, `z16`).
-3. Включите камеру. Карта готова примерно через 20 секунд.
+3. **Навигация:** распакуйте туда же архив навигации вашей страны (`MAP\route.bin`, `MAP\places.txt`, `MAP\nav`).
+4. Включите камеру. Карта готова примерно через 20 секунд.
 
 ### Руководство по функциям
 
@@ -573,6 +682,16 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 - На карте: **2-я** кнопка приближает, **3-я** отдаляет, **4-я (OK)** открывает настройки.
 - На экране: положение и направление, скорость, часы, красная точка записи, камеры (красные = скорость, синие = наблюдение), названия городов и улиц.
 - Если экран погас, сначала коротко нажмите кнопку.
+- На карте **короткое нажатие** левой кнопки переключает карта → ведение по маршруту (только с пунктом назначения) → компас.
+
+**Навигация**
+- Откройте веб-страницу (см. «Страница управления»), вкладка **Маршрут**. Найдите место по названию или вставьте ссылку на карту или координаты (в Google Maps, Яндекс Картах и т. п.: «Поделиться» или «Копировать координаты») и нажмите **Поехать**. «Сохранить текущее место машины» запоминает место, например Дом.
+- Экран ведения по маршруту появляется сам: стрелка и расстояние следующего манёвра, скорость, оставшиеся расстояние и время и манёвр после него. Голосовые подсказки — на языке карты.
+- Если съехать с маршрута, новый строится сам. **Отменить маршрут** на веб-странице завершает его; по прибытии он тоже завершается.
+- Нужны `MAP\route.bin`, `MAP\places.txt` и `MAP\nav` на карте памяти (страница Releases или Map Builder). Без `places.txt` поиск по названию не работает, ссылки и координаты работают.
+
+**Компас**
+- Короткими нажатиями на карте дойдите до компаса: направление движения вверху, курс в градусах и словами и точка направления на пункт назначения.
 
 **Умные оповещения о камерах**
 - Только камеры на вашей дороге и в вашем направлении; камера на соседней улице или встречной полосе молчит.
@@ -661,11 +780,15 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 **Парковка**
 - Уровни «Запись ударов на стоянке» в этой прошивке чувствительнее: Высокая = самая чувствительная, Средняя = очень чувствительная, Низкая = «Высокая» официальной прошивки. Чем чувствительнее, тем чаще пробуждения (ветер, грузовики, дверь соседней машины) и больше расход батареи.
 - Удар в первые 5 минут после выключения машины записывается как обычное видео, как в официальной прошивке.
+- Посадка после пробуждения камеры от удара: если машина или камера включается в течение примерно 2,5 минут, этот ролик уходит в обычные видео и сообщение «новое видео парковки» не звучит.
 
 **Map Builder (Windows)**
 - Запустите `70mai-MapBuilder.exe` (установка не нужна). Выберите страну или регион, наибольший масштаб, язык названий улиц и карту памяти, затем «Собрать карту».
 - Программа загружает свежие данные OpenStreetMap, рисует карту на ПК и записывает её в `MAP` на карте памяти. Камеры скорости берутся из OpenStreetMap.
 - Большие страны (например, Россия) тоже собираются; это занимает часы и десятки ГБ свободного места на ПК. Если ПК выключился посреди работы, снова нажмите «Собрать карту»: готовые масштабы сохраняются.
+- «Файлы навигации» (включено по умолчанию) записывает также `route.bin`, `places.txt` и голосовые подсказки `MAP\nav`.
+- «Соединений для загрузки» (по умолчанию 4, до 8): Geofabrik отдаёт на одно соединение лишь около 0,2–0,4 МБ/с, поэтому несколько соединений быстрее. Прерванная загрузка продолжается с того же места.
+- «Взять скачанный файл (.osm.pbf)»: собирает карту из уже скачанного `.osm.pbf`, в том числе без интернета. Сохраните имя файла Geofabrik (например `russia-latest.osm.pbf`), чтобы страна определилась.
 
 **Копия настроек**
 - Камера хранит настройки меню, Wi-Fi, язык и свои логотипы в `MAP\settings_backup` на карте памяти (каждое изменение через несколько секунд) и сама возвращает их после обновления прошивки. Копия лежит на этой карте: с другой картой или после удаления `MAP` ничего не вернётся.
