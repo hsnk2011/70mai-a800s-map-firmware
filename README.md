@@ -25,7 +25,24 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 - **A800S (DR2800) only.** Do not flash it on another model.
 - This is not official firmware; install it at your own risk. To go back, or if the camera no longer starts, flash the recovery file (the official firmware); see "Recovery".
 
-### New in v3.9.1
+### New in v3.9.4
+**Navigation**
+- **Cancel a route on the camera, without the phone:** OK on the map or the route screen opens the settings at "Cancel route"; press OK twice more.
+- **New settings** (camera and web page): route voice guidance on or off, turns announced early ("in 500 m, turn left") on or off, route screen for a new destination on or off.
+- **Parked near the destination** (within 500 m, car off): the route ends by itself. While the car is off, route guidance stays quiet.
+- Voice guidance plays on time even while the memory card is busy.
+
+**Parking**
+- **Getting in after a knock woke the camera:** the "new parking video" prompt no longer plays even when you start the car within seconds, and the clip goes to the normal videos. A real parking event still gets its prompt the next time you switch the car on.
+
+**Other**
+- A memory card that stops answering for a while can no longer make the camera restart while the map is open.
+- Live traffic: each traffic tile is read once instead of every 5 seconds, and old traffic is removed from the map.
+- The red recording dot (map and web page) also shows while an emergency video is being recorded.
+- English and Russian: "Traffic N min ago" reads left to right.
+- Web page: two settings saved at the same moment are both kept.
+
+### In v3.9.1
 **Navigation (offline, turn by turn)**
 - **Set a destination on the web page** (tab "Navigate"): search for a city, village, area, square, hospital and so on, paste a map link or coordinates, or pick a saved place (for example "Home", saved where the car stands) or a recent destination. The camera works out the route itself; no internet needed.
 - **Route guidance screen:** a big arrow for the next turn and the distance to it, your speed, the distance and time left, and the turn after it. It comes up by itself when a destination is set; the map comes back when you arrive.
@@ -102,7 +119,7 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 ### Downloads (Releases page)
 | File | What it is |
 |---|---|
-| `70mai-A800S-map-firmware-v3.9.1.zip` | The firmware: `FW_DR2800.bin` and `FORCEUPD.txt`, install guide and guides |
+| `70mai-A800S-map-firmware-v3.9.4.zip` | The firmware: `FW_DR2800.bin` and `FORCEUPD.txt`, install guide and guides |
 | `iran-map-1-z5-z15.zip`, `iran-map-2-z16.zip` | Ready map of Iran with its speed cameras (11,196) |
 | `russia-map-*.zip` | Ready map of Russia (cameras from OpenStreetMap) |
 | `iran-navigation.zip`, `russia-navigation.zip` | Navigation files for the ready maps: `MAP\route.bin` (routes), `MAP\places.txt` (place search), `MAP\nav` (voice clips) |
@@ -121,7 +138,7 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 | Speed-limit sign and overspeed warning | ❌ | ✅ |
 | Live traffic and police reports (Iran, through a phone hotspot) | ❌ | ✅ |
 | Auto zoom by speed | ❌ | ✅ |
-| Map settings page on the camera | ❌ | ✅ 25 options |
+| Map settings page on the camera | ❌ | ✅ 29 options |
 | Admin page in the phone's browser | ❌ app only | ✅ status, settings, play and download videos, logs |
 | Rest reminder | ❌ | ✅ |
 | Persian menu and voice prompts | ❌ | ✅ in place of Traditional Chinese |
@@ -158,7 +175,7 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 **Navigation**
 - Open the web page (see "Admin page"), tab **Navigate**. Search for a place by name, or paste a map link or coordinates (in Google Maps or another map app: share the place or copy its coordinates), and press **Go**. "Save where the car is now" keeps a place such as Home.
 - The route guidance screen comes up by itself: arrow and distance of the next turn, speed, distance and time left, and the turn after it. Voice guidance follows the map language.
-- Off the route, a new route is found by itself. **Cancel route** on the web page ends it; arriving ends it too.
+- Off the route, a new route is found by itself. The route ends when you arrive, when you park within 500 m of the destination, or with **Cancel route**: on the web page, or on the camera (OK on the map, then OK twice more).
 - Needs `MAP\route.bin`, `MAP\places.txt` and `MAP\nav` on the card (Releases page, or Map Builder). Without `places.txt` the search is off; links and coordinates still work.
 
 **Compass**
@@ -190,6 +207,10 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 | Overspeed voice on minor roads | Voice when the limit comes only from the map | off / on |
 | Police report voice | Spoken police reports | on / off |
 | Police alert distance | How far ahead | 500 / 800 / 300 m |
+| Cancel route | Ends the route (shows the km left) | OK twice within 5 s |
+| Route voice guidance | Every route sound | on / off |
+| Announce turns early | "In 500 m, turn left" before the turn | on / off |
+| Route screen for a new destination | A new destination opens route guidance | on / off |
 | Start zoom | Zoom when the map opens | 12-16 |
 | Auto zoom by speed | below 40 km/h z16, up to 80 z15, faster z14 | on / off |
 | Show cameras on the map | Camera dots | on / off |
@@ -251,7 +272,7 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 **Parking**
 - The levels of "Impact recording when parked" are more sensitive in this firmware: High = most sensitive, Medium = very sensitive, Low = the official firmware's High. More sensitive means more wake-ups (wind, trucks, a door next to you) and more battery use.
 - A knock in the first 5 minutes after you switch the car off is recorded as a normal video, as in the official firmware.
-- Getting in after a knock woke the camera: when the car or the camera is switched on within about 2.5 minutes, that clip goes to the normal videos and no "new parking video" prompt plays.
+- Getting in after a knock woke the camera: when the car or the camera is switched on within about 2.5 minutes, that clip goes to the normal videos and no "new parking video" prompt plays, even if you start the car within seconds.
 
 **Map Builder (Windows)**
 - Run `70mai-MapBuilder.exe` (no install). Pick a country or region, the highest zoom, the street-name language and the memory card, then "Build the map".
@@ -289,7 +310,24 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 - فقط برای **A800S (DR2800)**. روی مدل دیگری فلش نکنید.
 - این فریمور رسمی نیست. با مسئولیت خودتان نصب کنید. برای برگشت یا وقتی دوربین بالا نمی‌آید، فایل بازیابی (فریمور رسمی) را فلش کنید؛ بخش «بازیابی» را ببینید.
 
-### تازه‌های v3.9.1
+### تازه‌های v3.9.4
+**مسیریابی**
+- **لغو مسیر روی خود دوربین، بدون گوشی:** OK روی نقشه یا صفحهٔ راهنمای مسیر، تنظیمات را روی «لغو مسیر» باز می‌کند؛ دو بار دیگر OK بزنید.
+- **تنظیمات تازه** (دوربین و صفحهٔ وب): راهنمای صوتی مسیر روشن یا خاموش، اعلام پیچ از چند صد متر قبل («۵۰۰ متر دیگر به چپ بپیچید») روشن یا خاموش، باز شدن صفحهٔ راهنمای مسیر با مقصد تازه روشن یا خاموش.
+- **پارک کردن نزدیک مقصد** (تا ۵۰۰ متر، با خاموش شدن ماشین): مسیر خودش تمام می‌شود. تا ماشین خاموش است راهنمای مسیر ساکت می‌ماند.
+- راهنمای صوتی حتی وقتی کارت حافظه شلوغ است سر وقت پخش می‌شود.
+
+**پارک**
+- **سوار شدن بعد از بیدار شدن دوربین با ضربه:** پیام «ویدیوی پارک تازه» دیگر پخش نمی‌شود، حتی اگر چند ثانیه بعد ماشین را روشن کنید، و فیلم به ویدیوهای عادی می‌رود. برای پارک واقعی پیام مثل قبل دفعهٔ بعد که ماشین را روشن می‌کنید پخش می‌شود.
+
+**بقیه**
+- کارت حافظه‌ای که مدتی جواب ندهد دیگر نمی‌تواند وقتی نقشه باز است دوربین را ری‌استارت کند.
+- ترافیک زنده: هر کاشی ترافیک یک بار خوانده می‌شود، نه هر ۵ ثانیه، و ترافیک قدیمی از نقشه پاک می‌شود.
+- نقطهٔ قرمز ضبط (نقشه و صفحهٔ وب) هنگام ضبط ویدیوی اضطراری هم دیده می‌شود.
+- انگلیسی و روسی: «ترافیک N دقیقه پیش» از چپ به راست نوشته می‌شود.
+- صفحهٔ وب: دو تنظیمی که هم‌زمان ذخیره شوند هر دو می‌مانند.
+
+### در v3.9.1
 **مسیریابی (آفلاین، پیچ به پیچ)**
 - **مقصد را در صفحهٔ وب بدهید** (زبانهٔ «مسیریابی»): نام شهر، روستا، محله، میدان، بیمارستان و… را جست‌وجو کنید، لینک نقشه یا مختصات را بچسبانید، یا یکی از مکان‌های ذخیره‌شده (مثلاً «خانه» که از جای فعلی خودرو ذخیره شده) یا مقصدهای اخیر را بزنید. مسیر را خود دوربین بدون اینترنت پیدا می‌کند.
 - **صفحهٔ راهنمای مسیر:** فلش بزرگ پیچ بعدی و فاصله تا آن، سرعت، مسافت و زمان مانده و پیچ بعد از آن. با دادن مقصد خودش باز می‌شود و بعد از رسیدن نقشه برمی‌گردد.
@@ -366,7 +404,7 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 ### دانلود (صفحهٔ Releases)
 | فایل | چیست |
 |---|---|
-| `70mai-A800S-map-firmware-v3.9.1.zip` | فریمور: `FW_DR2800.bin` و `FORCEUPD.txt`، راهنمای نصب و راهنماها |
+| `70mai-A800S-map-firmware-v3.9.4.zip` | فریمور: `FW_DR2800.bin` و `FORCEUPD.txt`، راهنمای نصب و راهنماها |
 | `iran-map-1-z5-z15.zip` و `iran-map-2-z16.zip` | نقشهٔ آمادهٔ ایران و دوربین‌های کنترل سرعت (۱۱٬۱۹۶ دوربین) |
 | `russia-map-*.zip` | نقشهٔ آمادهٔ روسیه (دوربین‌ها از OpenStreetMap) |
 | `iran-navigation.zip` و `russia-navigation.zip` | فایل‌های مسیریابی نقشه‌های آماده: `MAP\route.bin` (مسیر)، `MAP\places.txt` (جست‌وجوی مکان)، `MAP\nav` (صداهای راهنما) |
@@ -385,7 +423,7 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 | تابلوی سرعت مجاز و هشدار سرعت غیرمجاز | ❌ | ✅ |
 | ترافیک زنده و گزارش پلیس (ایران، از راه هات‌اسپات گوشی) | ❌ | ✅ |
 | زوم خودکار با سرعت | ❌ | ✅ |
-| صفحهٔ تنظیمات نقشه روی دوربین | ❌ | ✅ ۲۵ گزینه |
+| صفحهٔ تنظیمات نقشه روی دوربین | ❌ | ✅ ۲۹ گزینه |
 | صفحهٔ مدیریت از مرورگر گوشی | ❌ فقط اپ | ✅ وضعیت، تنظیمات، پخش و دانلود ویدیو، لاگ |
 | یادآور استراحت | ❌ | ✅ |
 | زبان فارسی در منو و پیام‌های صوتی | ❌ | ✅ جای چینی سنتی |
@@ -422,7 +460,7 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 **مسیریابی**
 - صفحهٔ وب را باز کنید (بخش «صفحهٔ مدیریت»)، زبانهٔ **مسیریابی**. مکان را با نامش جست‌وجو کنید، یا لینک نقشه یا مختصات را بچسبانید (در گوگل‌مپ، نشان، بلد و…: مکان را «اشتراک» یا «کپی مختصات» کنید) و **برو** را بزنید. با «ذخیرهٔ جای فعلی خودرو» مکانی مثل خانه را نگه دارید.
 - صفحهٔ راهنمای مسیر خودش باز می‌شود: فلش و فاصلهٔ پیچ بعدی، سرعت، مسافت و زمان مانده و پیچ بعد از آن. راهنمای صوتی به زبان نقشه است.
-- اگر از مسیر بیرون بروید، مسیر تازه خودش پیدا می‌شود. با **لغو مسیر** در صفحهٔ وب یا رسیدن به مقصد تمام می‌شود.
+- اگر از مسیر بیرون بروید، مسیر تازه خودش پیدا می‌شود. مسیر با رسیدن به مقصد، پارک کردن تا ۵۰۰ متری مقصد، یا **لغو مسیر** تمام می‌شود: در صفحهٔ وب، یا روی دوربین (OK روی نقشه و بعد دو بار دیگر OK).
 - روی کارت `MAP\route.bin`، `MAP\places.txt` و `MAP\nav` لازم است (صفحهٔ Releases یا Map Builder). بدون `places.txt` جست‌وجوی نام کار نمی‌کند ولی لینک و مختصات کار می‌کنند.
 
 **قطب‌نما**
@@ -454,6 +492,10 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 | صدای سرعت در خیابان فرعی | صدای سرعت غیرمجاز وقتی محدودیت فقط از نقشه است | خاموش / روشن |
 | صدای گزارش پلیس | اعلام صوتی گزارش پلیس | روشن / خاموش |
 | فاصلهٔ هشدار پلیس | از چه فاصله‌ای | ۵۰۰ / ۸۰۰ / ۳۰۰ متر |
+| لغو مسیر | مسیر را تمام می‌کند (کیلومتر مانده را نشان می‌دهد) | دو بار OK در ۵ ثانیه |
+| راهنمای صوتی مسیر | همهٔ صداهای مسیر | روشن / خاموش |
+| اعلام پیچ از چند صد متر قبل | «۵۰۰ متر دیگر به چپ بپیچید» پیش از پیچ | روشن / خاموش |
+| باز شدن راهنمای مسیر با مقصد تازه | مقصد تازه صفحهٔ راهنمای مسیر را باز می‌کند | روشن / خاموش |
 | زوم شروع | زوم نقشه موقع باز شدن | ۱۲ تا ۱۶ |
 | زوم خودکار با سرعت | زیر ۴۰ km/h زوم ۱۶، تا ۸۰ زوم ۱۵، بالاتر ۱۴ | روشن / خاموش |
 | نمایش دوربین‌ها روی نقشه | نقطه‌های دوربین | روشن / خاموش |
@@ -515,7 +557,7 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 **پارک**
 - سطح «ضبط ضربه در پارک» در این فریمور حساس‌تر است: زیاد = حساس‌ترین، متوسط = خیلی حساس، کم = همان «زیاد» فریمور اصلی. حساس‌تر یعنی بیدار شدن بیشتر (باد، کامیون، بستن در ماشین کناری) و مصرف بیشتر باتری.
 - ضربه‌ای که در ۵ دقیقهٔ اول بعد از خاموش کردن ماشین بیاید، مثل فریمور اصلی ویدیوی عادی ضبط می‌شود.
-- سوار شدن بعد از بیدار شدن دوربین با ضربه: اگر ماشین یا دوربین تا حدود ۲.۵ دقیقه بعد روشن شود، آن فیلم به ویدیوهای عادی می‌رود و پیام «ویدیوی پارک تازه» پخش نمی‌شود.
+- سوار شدن بعد از بیدار شدن دوربین با ضربه: اگر ماشین یا دوربین تا حدود ۲.۵ دقیقه بعد روشن شود، آن فیلم به ویدیوهای عادی می‌رود و پیام «ویدیوی پارک تازه» پخش نمی‌شود، حتی اگر چند ثانیه بعد ماشین را روشن کنید.
 
 **سازندهٔ نقشه (ویندوز)**
 - `70mai-MapBuilder.exe` را اجرا کنید (نصب لازم نیست). کشور یا منطقه، بیشترین زوم، زبان نام خیابان‌ها و کارت حافظه را انتخاب کنید و «ساختن نقشه» را بزنید.
@@ -554,7 +596,24 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 - **Только для A800S (DR2800).** Не прошивайте другую модель.
 - Прошивка неофициальная; устанавливайте на свой риск. Чтобы вернуться, или если камера больше не запускается, прошейте файл восстановления (официальная прошивка); см. «Восстановление».
 
-### Новое в v3.9.1
+### Новое в v3.9.4
+**Навигация**
+- **Отмена маршрута на самой камере, без телефона:** OK на карте или на экране маршрута открывает настройки на пункте «Отменить маршрут»; нажмите OK ещё два раза.
+- **Новые настройки** (камера и веб-страница): голосовые подсказки маршрута вкл/выкл, заранее о манёврах («через 500 м поверните налево») вкл/выкл, экран маршрута при новом пункте вкл/выкл.
+- **Припарковались рядом с пунктом назначения** (до 500 м, машина выключена): маршрут завершается сам. Пока машина выключена, подсказки маршрута молчат.
+- Голосовые подсказки звучат вовремя, даже когда карта памяти занята.
+
+**Парковка**
+- **Посадка после пробуждения камеры от удара:** сообщение «новое видео парковки» больше не звучит, даже если машину завели через несколько секунд, и ролик уходит в обычные видео. Для настоящего события на парковке сообщение звучит, как раньше, при следующем включении машины.
+
+**Прочее**
+- Карта памяти, которая на время перестала отвечать, больше не может перезапустить камеру, пока открыта карта.
+- Пробки: каждый тайл пробок читается один раз, а не каждые 5 секунд, и старые пробки убираются с карты.
+- Красная точка записи (карта и веб-страница) видна и во время записи экстренного видео.
+- Английский и русский: «Пробки N мин назад» пишется слева направо.
+- Веб-страница: две настройки, сохранённые одновременно, сохраняются обе.
+
+### В v3.9.1
 **Навигация (офлайн, с подсказками на каждом повороте)**
 - **Пункт назначения задаётся на веб-странице** (вкладка «Маршрут»): поиск города, села, района, площади, больницы и т. п., вставка ссылки на карту или координат, сохранённые места (например «Дом», сохранённый там, где стоит машина) и недавние пункты. Маршрут камера строит сама, без интернета.
 - **Экран ведения по маршруту:** большая стрелка следующего манёвра и расстояние до него, скорость, оставшиеся расстояние и время, и манёвр после него. Появляется сам, когда задан пункт назначения; по прибытии возвращается карта.
@@ -631,7 +690,7 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 ### Загрузки (страница Releases)
 | Файл | Что это |
 |---|---|
-| `70mai-A800S-map-firmware-v3.9.1.zip` | Прошивка: `FW_DR2800.bin` и `FORCEUPD.txt`, инструкция по установке и руководства |
+| `70mai-A800S-map-firmware-v3.9.4.zip` | Прошивка: `FW_DR2800.bin` и `FORCEUPD.txt`, инструкция по установке и руководства |
 | `iran-map-1-z5-z15.zip`, `iran-map-2-z16.zip` | Готовая карта Ирана с камерами (11 196) |
 | `russia-map-*.zip` | Готовая карта России (камеры из OpenStreetMap) |
 | `iran-navigation.zip`, `russia-navigation.zip` | Файлы навигации для готовых карт: `MAP\route.bin` (маршруты), `MAP\places.txt` (поиск мест), `MAP\nav` (голосовые подсказки) |
@@ -650,7 +709,7 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 | Знак ограничения скорости и предупреждение о превышении | ❌ | ✅ |
 | Пробки и сообщения о полиции (Иран, через точку доступа телефона) | ❌ | ✅ |
 | Автомасштаб по скорости | ❌ | ✅ |
-| Страница настроек карты на камере | ❌ | ✅ 25 настроек |
+| Страница настроек карты на камере | ❌ | ✅ 29 настроек |
 | Страница управления в браузере телефона | ❌ только приложение | ✅ состояние, настройки, просмотр и загрузка видео, журналы |
 | Напоминание об отдыхе | ❌ | ✅ |
 | Персидское меню и голосовые сообщения | ❌ | ✅ вместо китайского традиционного |
@@ -687,7 +746,7 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 **Навигация**
 - Откройте веб-страницу (см. «Страница управления»), вкладка **Маршрут**. Найдите место по названию или вставьте ссылку на карту или координаты (в Google Maps, Яндекс Картах и т. п.: «Поделиться» или «Копировать координаты») и нажмите **Поехать**. «Сохранить текущее место машины» запоминает место, например Дом.
 - Экран ведения по маршруту появляется сам: стрелка и расстояние следующего манёвра, скорость, оставшиеся расстояние и время и манёвр после него. Голосовые подсказки — на языке карты.
-- Если съехать с маршрута, новый строится сам. **Отменить маршрут** на веб-странице завершает его; по прибытии он тоже завершается.
+- Если съехать с маршрута, новый строится сам. Маршрут завершается по прибытии, при парковке ближе 500 м от пункта назначения или кнопкой **Отменить маршрут**: на веб-странице или на камере (OK на карте, затем ещё два раза OK).
 - Нужны `MAP\route.bin`, `MAP\places.txt` и `MAP\nav` на карте памяти (страница Releases или Map Builder). Без `places.txt` поиск по названию не работает, ссылки и координаты работают.
 
 **Компас**
@@ -719,6 +778,10 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 | Голос о превышении на второстепенных дорогах | Когда ограничение только из карты | выкл / вкл |
 | Голос о полиции | Озвучивать сообщения о полиции | вкл / выкл |
 | Расстояние оповещения о полиции | За сколько метров | 500 / 800 / 300 м |
+| Отменить маршрут | Завершает маршрут (показывает, сколько км осталось) | OK два раза за 5 с |
+| Голосовые подсказки | Все звуки маршрута | вкл / выкл |
+| Заранее о манёврах | «Через 500 м поверните налево» перед манёвром | вкл / выкл |
+| Экран маршрута при новом пункте | Новый пункт назначения открывает экран маршрута | вкл / выкл |
 | Начальный масштаб | Масштаб при открытии карты | 12-16 |
 | Автомасштаб по скорости | до 40 км/ч z16, до 80 z15, быстрее z14 | вкл / выкл |
 | Камеры на карте | Точки камер | вкл / выкл |
@@ -780,7 +843,7 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 **Парковка**
 - Уровни «Запись ударов на стоянке» в этой прошивке чувствительнее: Высокая = самая чувствительная, Средняя = очень чувствительная, Низкая = «Высокая» официальной прошивки. Чем чувствительнее, тем чаще пробуждения (ветер, грузовики, дверь соседней машины) и больше расход батареи.
 - Удар в первые 5 минут после выключения машины записывается как обычное видео, как в официальной прошивке.
-- Посадка после пробуждения камеры от удара: если машина или камера включается в течение примерно 2,5 минут, этот ролик уходит в обычные видео и сообщение «новое видео парковки» не звучит.
+- Посадка после пробуждения камеры от удара: если машина или камера включается в течение примерно 2,5 минут, этот ролик уходит в обычные видео и сообщение «новое видео парковки» не звучит, даже если машину завели через несколько секунд.
 
 **Map Builder (Windows)**
 - Запустите `70mai-MapBuilder.exe` (установка не нужна). Выберите страну или регион, наибольший масштаб, язык названий улиц и карту памяти, затем «Собрать карту».
