@@ -2,7 +2,7 @@
 
 **[English](#en) · [فارسی](#fa) · [Русский](#ru)**
 
-An unofficial firmware for the **70mai A800S (DR2800)** dash cam, based on the official **2.2.31ww**. It adds an offline full-screen map on the camera's screen, offline turn-by-turn navigation with voice guidance, a compass, smart speed-camera alerts on your own road, live traffic, a settings page, a web admin page for your phone, English / Persian / Russian everywhere, and a Windows app that builds the map of any country.
+An unofficial firmware for the **70mai A800S (DR2800)** dash cam, based on the official **2.2.31ww**. It adds an offline full-screen map on the camera's screen, offline turn-by-turn navigation with voice guidance, a compass, smart speed-camera alerts on your own road, live traffic, a settings page, a web admin page for your phone, seven languages (English, Persian, Russian, Turkish, Spanish, Portuguese, Polish), and a Windows app that builds the map of any country.
 
 | | | |
 |---|---|---|
@@ -25,7 +25,17 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 - **A800S (DR2800) only.** Do not flash it on another model.
 - This is not official firmware; install it at your own risk. To go back, or if the camera no longer starts, flash the recovery file (the official firmware); see "Recovery".
 
-### New in v3.9.4
+### New in v4.0
+**Turkish, Spanish, Portuguese and Polish**
+- The map, the map's settings page, the route guidance and compass screens, the web page and the Map Builder window are now also in Türkçe, Español, Português (Brazil) and Polski.
+- The map follows the camera menu (Turkish, Spanish, Portuguese or Polish), or pick a language on the map's settings page under "Map and voice language", which now has 8 choices. Ukrainian uses Russian; Japanese, Korean, Thai and the other menu languages use English.
+- **The voices of these four languages come from a voice pack on the card,** because the firmware has no room for them: camera alerts, overspeed, police, rest reminder and route guidance, 57 clips per language in `MAP\nav\tr`, `es`, `pt` and `pl`. Unzip `70mai-A800S_voice_pack_tr_es_pt_pl_v4.0.zip` into the card root. Map Builder writes these clips with every map it builds, so a map built with it needs no pack.
+- Without the pack, the text stays in your language and the voice is English.
+- When the map opens, the clips are copied into the camera's memory, so a busy memory card can't cut a voice prompt short.
+- Web page: TR, ES, PT and PL buttons next to FA, EN and RU.
+- Map Builder: Portuguese and Polish street names too.
+
+### In v3.9.4
 **Navigation**
 - **Cancel a route on the camera, without the phone:** OK on the map or the route screen opens the settings at "Cancel route"; press OK twice more.
 - **New settings** (camera and web page): route voice guidance on or off, turns announced early ("in 500 m, turn left") on or off, route screen for a new destination on or off.
@@ -119,7 +129,8 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 ### Downloads (Releases page)
 | File | What it is |
 |---|---|
-| `70mai-A800S-map-firmware-v3.9.4.zip` | The firmware: `FW_DR2800.bin` and `FORCEUPD.txt`, install guide and guides |
+| `70mai-A800S-map-firmware-v4.0.zip` | The firmware: `FW_DR2800.bin` and `FORCEUPD.txt`, install guide and guides |
+| `70mai-A800S_voice_pack_tr_es_pt_pl_v4.0.zip` | Voices in Turkish, Spanish, Portuguese and Polish (`MAP\nav\tr`, `es`, `pt`, `pl`); not needed for English, Persian and Russian, or with a map from Map Builder |
 | `iran-map-1-z5-z15.zip`, `iran-map-2-z16.zip` | Ready map of Iran with its speed cameras (11,196) |
 | `russia-map-*.zip` | Ready map of Russia (cameras from OpenStreetMap) |
 | `iran-navigation.zip`, `russia-navigation.zip` | Navigation files for the ready maps: `MAP\route.bin` (routes), `MAP\places.txt` (place search), `MAP\nav` (voice clips) |
@@ -142,7 +153,8 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 | Admin page in the phone's browser | ❌ app only | ✅ status, settings, play and download videos, logs |
 | Rest reminder | ❌ | ✅ |
 | Persian menu and voice prompts | ❌ | ✅ in place of Traditional Chinese |
-| Map and alert language apart from the menu | ❌ | ✅ Persian / English / Russian |
+| Map, web page and voice in 7 languages | ❌ | ✅ English, Persian, Russian, Turkish, Spanish, Portuguese, Polish |
+| Map and alert language apart from the menu | ❌ | ✅ any of the 7 |
 | Your own power-on and power-off logo | ❌ | ✅ any picture, from the web page |
 | Restart from the menu | ❌ power button only | ✅ from the map and the web page |
 | Wi-Fi | AP for the app only | AP, or join a phone hotspot (STA); switch from the menu, map or web page at once |
@@ -161,7 +173,8 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 1. **Firmware:** unzip it and put `FW_DR2800.bin` and `FORCEUPD.txt` in the root of the memory card. Power the camera from USB or the car socket **without pressing any button**. The update screen appears and the camera restarts by itself.
 2. **Map:** unzip all the map zips of your country into the card root, so you get a `MAP` folder (`MAP\z5_0.map` … `MAP\roads.bin`). Short of space? Leave out the files of the highest zoom (e.g. `z16`).
 3. **Navigation:** unzip your country's navigation zip into the card root too (`MAP\route.bin`, `MAP\places.txt`, `MAP\nav`).
-4. Turn the camera on. The map is ready about 20 seconds later.
+4. **Turkish, Spanish, Portuguese or Polish voice:** unzip the voice pack into the card root too (`MAP\nav\tr`, `es`, `pt`, `pl`). Not needed if Map Builder made your map.
+5. Turn the camera on. The map is ready about 20 seconds later.
 
 ### Feature guide
 
@@ -217,7 +230,7 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 | Live traffic | Traffic colours on the streets | on / off |
 | Traffic refresh | Every N minutes | 5 / 10 / 2 min |
 | Rest reminder | After N minutes of driving | 120 / 90 / 180 / off |
-| Map and voice language | Like the camera menu, or a fixed language | like menu / Persian / English / Russian |
+| Map and voice language | Like the camera menu, or a fixed language | like menu / Persian / English / Russian / Turkish / Spanish / Portuguese / Polish |
 | All-night parking monitor | Power off 5 min after parking, or stay on | off / on |
 | Start recording after parking | Starts recording if it didn't start by itself | on / off |
 | Emergency video share | How much of the card is kept for emergency videos only | 16 / 5 / 10 / 25 % |
@@ -231,7 +244,7 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 
 **Admin page in your phone's browser**
 - Join the camera's Wi-Fi and open `http://192.168.1.1/map/`. On a hotspot, the address is in "Device info".
-- Status (speed, recording, GPS, card, Wi-Fi), all map settings, the main camera settings (with the ADAS switch, parking settings, card space and voice prompts; grouped like the camera menu), an "Emergency save" button, hotspot name and password, telnet, play and download videos, logs, logo, restart. Language: the fa / EN / RU buttons.
+- Status (speed, recording, GPS, card, Wi-Fi), all map settings, the main camera settings (with the ADAS switch, parking settings, card space and voice prompts; grouped like the camera menu), an "Emergency save" button, hotspot name and password, telnet, play and download videos, logs, logo, restart. Language: the FA / EN / RU / TR / ES / PT / PL buttons.
 - No password: anyone on the camera's Wi-Fi can use it. It can't delete files.
 
 **Rest reminder**
@@ -240,6 +253,8 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 **Languages**
 - English by default. Change the menu language in the camera settings ("Persian" sits where Traditional Chinese, 繁體中文, was). Menu, voice prompts, alerts, map and web page all follow it.
 - "Map and voice language" lets you have, say, an English menu with Persian map and alerts.
+- **Turkish, Spanish, Portuguese, Polish:** the map, settings page and web page are in that language. The voices (camera alerts, overspeed, police, rest reminder, route guidance) need the voice pack on the card (`MAP\nav\tr`, `es`, `pt`, `pl`; see Downloads) or a map from Map Builder; without it they are in English. The camera's own menu and voice prompts are 70mai's.
+- Ukrainian uses Russian; the other menu languages (German, French, Japanese, Korean, Thai and so on) use English for the map.
 
 **Power-on and power-off logo**
 - Web page → Settings → Logo. Pick any picture; size, rotation and format are fixed for you. "Default logo" brings back the 70mai logo.
@@ -278,7 +293,7 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 - Run `70mai-MapBuilder.exe` (no install). Pick a country or region, the highest zoom, the street-name language and the memory card, then "Build the map".
 - It downloads the latest OpenStreetMap data, draws the map on the PC and writes it to `MAP` on the card. Speed cameras come from OpenStreetMap.
 - Big countries (like Russia) work too; they take hours and tens of GB of free space on the PC. If the PC turns off part way, press "Build the map" again: finished zoom levels are kept.
-- "Navigation files" (on by default) also writes `route.bin`, `places.txt` and the voice clips `MAP\nav`.
+- "Navigation files" (on by default) also writes `route.bin` and `places.txt`. The voice clips of all 7 languages (`MAP\nav`) are written with every map.
 - "Download connections" (4 by default, up to 8): Geofabrik sends each connection only about 0.2 to 0.4 MB/s, so several at once are faster. A stopped download goes on where it was.
 - "Use a downloaded file (.osm.pbf)": builds from an `.osm.pbf` you already have, also without internet. Keep the Geofabrik file name (e.g. `iran-latest.osm.pbf`) so the country is recognised.
 
@@ -310,7 +325,17 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 - فقط برای **A800S (DR2800)**. روی مدل دیگری فلش نکنید.
 - این فریمور رسمی نیست. با مسئولیت خودتان نصب کنید. برای برگشت یا وقتی دوربین بالا نمی‌آید، فایل بازیابی (فریمور رسمی) را فلش کنید؛ بخش «بازیابی» را ببینید.
 
-### تازه‌های v3.9.4
+### تازه‌های v4.0
+**ترکی، اسپانیایی، پرتغالی و لهستانی**
+- نقشه، صفحهٔ تنظیمات نقشه، صفحهٔ راهنمای مسیر و قطب‌نما، صفحهٔ وب و پنجرهٔ Map Builder حالا به Türkçe، Español، Português (برزیل) و Polski هم هستند.
+- نقشه از زبان منوی دوربین پیروی می‌کند (ترکی، اسپانیایی، پرتغالی یا لهستانی)، یا در صفحهٔ تنظیمات نقشه، «زبان نقشه و صداها» را انتخاب کنید که حالا ۸ گزینه دارد. اوکراینی روسی است؛ ژاپنی، کره‌ای، تایلندی و بقیهٔ زبان‌های منو انگلیسی.
+- **صداهای این چهار زبان از بستهٔ صدا روی کارت پخش می‌شوند،** چون در خود فریمور جایشان نیست: هشدار دوربین، سرعت غیرمجاز، پلیس، یادآور استراحت و راهنمای مسیر، برای هر زبان ۵۷ فایل در `MAP\nav\tr`، `es`، `pt` و `pl`. فایل `70mai-A800S_voice_pack_tr_es_pt_pl_v4.0.zip` را در ریشهٔ کارت باز کنید. Map Builder این صداها را با هر نقشه می‌نویسد؛ پس نقشه‌ای که با آن ساخته شده بسته نمی‌خواهد.
+- بدون بسته، نوشته‌ها به زبان شما می‌مانند و صدا انگلیسی است.
+- با باز شدن نقشه صداها به حافظهٔ دوربین کپی می‌شوند تا کارت حافظهٔ شلوغ پیام صوتی را قطع نکند.
+- صفحهٔ وب: دکمه‌های TR، ES، PT و PL کنار FA، EN و RU.
+- Map Builder: نام خیابان‌ها به پرتغالی و لهستانی هم.
+
+### در v3.9.4
 **مسیریابی**
 - **لغو مسیر روی خود دوربین، بدون گوشی:** OK روی نقشه یا صفحهٔ راهنمای مسیر، تنظیمات را روی «لغو مسیر» باز می‌کند؛ دو بار دیگر OK بزنید.
 - **تنظیمات تازه** (دوربین و صفحهٔ وب): راهنمای صوتی مسیر روشن یا خاموش، اعلام پیچ از چند صد متر قبل («۵۰۰ متر دیگر به چپ بپیچید») روشن یا خاموش، باز شدن صفحهٔ راهنمای مسیر با مقصد تازه روشن یا خاموش.
@@ -404,7 +429,8 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 ### دانلود (صفحهٔ Releases)
 | فایل | چیست |
 |---|---|
-| `70mai-A800S-map-firmware-v3.9.4.zip` | فریمور: `FW_DR2800.bin` و `FORCEUPD.txt`، راهنمای نصب و راهنماها |
+| `70mai-A800S-map-firmware-v4.0.zip` | فریمور: `FW_DR2800.bin` و `FORCEUPD.txt`، راهنمای نصب و راهنماها |
+| `70mai-A800S_voice_pack_tr_es_pt_pl_v4.0.zip` | صداهای ترکی، اسپانیایی، پرتغالی و لهستانی (`MAP\nav\tr`، `es`، `pt`، `pl`)؛ برای فارسی، انگلیسی و روسی، یا با نقشهٔ Map Builder لازم نیست |
 | `iran-map-1-z5-z15.zip` و `iran-map-2-z16.zip` | نقشهٔ آمادهٔ ایران و دوربین‌های کنترل سرعت (۱۱٬۱۹۶ دوربین) |
 | `russia-map-*.zip` | نقشهٔ آمادهٔ روسیه (دوربین‌ها از OpenStreetMap) |
 | `iran-navigation.zip` و `russia-navigation.zip` | فایل‌های مسیریابی نقشه‌های آماده: `MAP\route.bin` (مسیر)، `MAP\places.txt` (جست‌وجوی مکان)، `MAP\nav` (صداهای راهنما) |
@@ -427,7 +453,8 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 | صفحهٔ مدیریت از مرورگر گوشی | ❌ فقط اپ | ✅ وضعیت، تنظیمات، پخش و دانلود ویدیو، لاگ |
 | یادآور استراحت | ❌ | ✅ |
 | زبان فارسی در منو و پیام‌های صوتی | ❌ | ✅ جای چینی سنتی |
-| زبان نقشه و هشدارها جدا از منو | ❌ | ✅ فارسی / English / Русский |
+| نقشه، صفحهٔ وب و صداها به ۷ زبان | ❌ | ✅ فارسی، انگلیسی، روسی، ترکی، اسپانیایی، پرتغالی، لهستانی |
+| زبان نقشه و هشدارها جدا از منو | ❌ | ✅ هر کدام از ۷ زبان |
 | لوگوی روشن و خاموش شدن دلخواه | ❌ | ✅ هر عکسی، از صفحهٔ وب |
 | راه‌اندازی دوباره از منو | ❌ فقط دکمهٔ پاور | ✅ از نقشه و صفحهٔ وب |
 | وای‌فای | فقط AP برای اپ | AP یا اتصال به هات‌اسپات گوشی (STA)؛ تغییر از منو، نقشه یا صفحهٔ وب همان لحظه |
@@ -446,7 +473,8 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 1. **فریمور:** zip فریمور را باز کنید و `FW_DR2800.bin` و `FORCEUPD.txt` را در ریشهٔ کارت حافظه بگذارید. دوربین را با برق USB یا فندکی و **بدون زدن دکمه** روشن کنید. صفحهٔ به‌روزرسانی می‌آید و دوربین خودش دوباره روشن می‌شود.
 2. **نقشه:** همهٔ zipهای نقشهٔ کشورتان را در ریشهٔ کارت باز کنید تا پوشهٔ `MAP` ساخته شود (`MAP\z5_0.map`، …، `MAP\roads.bin`). اگر جا کم است، فایل‌های بزرگ‌ترین زوم (مثلاً `z16`) را نگذارید.
 3. **مسیریابی:** zip مسیریابی کشورتان را هم در ریشهٔ کارت باز کنید (`MAP\route.bin`، `MAP\places.txt`، `MAP\nav`).
-4. دوربین را روشن کنید. حدود ۲۰ ثانیه بعد نقشه آماده است.
+4. **صدای ترکی، اسپانیایی، پرتغالی یا لهستانی:** بستهٔ صدا را هم در ریشهٔ کارت باز کنید (`MAP\nav\tr`، `es`، `pt`، `pl`). اگر نقشه را Map Builder ساخته، لازم نیست.
+5. دوربین را روشن کنید. حدود ۲۰ ثانیه بعد نقشه آماده است.
 
 ### راهنمای قابلیت‌ها
 
@@ -502,7 +530,7 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 | ترافیک زنده | رنگ ترافیک روی خیابان‌ها | روشن / خاموش |
 | به‌روزرسانی ترافیک | هر چند دقیقه | ۵ / ۱۰ / ۲ دقیقه |
 | یادآور استراحت | بعد از چند دقیقه رانندگی پیوسته | ۱۲۰ / ۹۰ / ۱۸۰ / خاموش |
-| زبان نقشه و صداها | مثل منوی دوربین، یا یک زبان ثابت | مثل منو / فارسی / English / Русский |
+| زبان نقشه و صداها | مثل منوی دوربین، یا یک زبان ثابت | مثل منو / فارسی / English / Русский / Türkçe / Español / Português / Polski |
 | پایش پارک تمام‌شب | خاموش شدن ۵ دقیقه بعد از پارک، یا تا صبح | خاموش / روشن |
 | شروع ضبط بعد از پارک | اگر ضبط خودش شروع نشد، شروعش کند | روشن / خاموش |
 | سهم ویدیوی اضطراری | چه مقدار از کارت فقط برای ویدیوهای اضطراری | ۱۶ / ۵ / ۱۰ / ۲۵٪ |
@@ -516,7 +544,7 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 
 **صفحهٔ مدیریت از مرورگر گوشی**
 - به وای‌فای دوربین وصل شوید و `http://192.168.1.1/map/` را باز کنید. در حالت هات‌اسپات، آدرس در «اطلاعات دستگاه» نوشته شده.
-- وضعیت (سرعت، ضبط، GPS، کارت، وای‌فای)، همهٔ تنظیمات نقشه، تنظیمات مهم دوربین (با کلید ADAS، تنظیمات پارک، فضای کارت و پیام‌های صوتی؛ گروه‌بندی‌شده مثل منوی دوربین)، دکمهٔ «ذخیرهٔ اضطراری»، نام و رمز هات‌اسپات، telnet، پخش و دانلود ویدیوها، لاگ‌ها، لوگو، راه‌اندازی دوباره. زبان با دکمه‌های فا / EN / RU.
+- وضعیت (سرعت، ضبط، GPS، کارت، وای‌فای)، همهٔ تنظیمات نقشه، تنظیمات مهم دوربین (با کلید ADAS، تنظیمات پارک، فضای کارت و پیام‌های صوتی؛ گروه‌بندی‌شده مثل منوی دوربین)، دکمهٔ «ذخیرهٔ اضطراری»، نام و رمز هات‌اسپات، telnet، پخش و دانلود ویدیوها، لاگ‌ها، لوگو، راه‌اندازی دوباره. زبان با دکمه‌های FA / EN / RU / TR / ES / PT / PL.
 - رمز ورود ندارد؛ هر کس به وای‌فای دوربین وصل باشد به آن دسترسی دارد. حذف فایل ندارد.
 
 **یادآور استراحت**
@@ -525,6 +553,8 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 **زبان‌ها**
 - پیش‌فرض انگلیسی است. زبان منو را در تنظیمات دوربین عوض کنید. «فارسی» جای «چینی سنتی» (繁體中文) در فهرست است. منو، پیام‌های صوتی دوربین، هشدارها، نقشه و صفحهٔ وب همه با آن عوض می‌شوند.
 - با «زبان نقشه و صداها» می‌توانید مثلاً منو را انگلیسی و نقشه و هشدارها را فارسی کنید.
+- **ترکی، اسپانیایی، پرتغالی، لهستانی:** نقشه، صفحهٔ تنظیمات و صفحهٔ وب به همان زبان‌اند. صداها (هشدار دوربین، سرعت غیرمجاز، پلیس، یادآور استراحت، راهنمای مسیر) بستهٔ صدا روی کارت (`MAP\nav\tr`، `es`، `pt`، `pl`؛ بخش دانلود) یا نقشهٔ Map Builder می‌خواهند؛ بدون آن انگلیسی‌اند. منو و پیام‌های صوتی خود دوربین همان نسخهٔ 70mai است.
+- اوکراینی روسی است؛ بقیهٔ زبان‌های منو (آلمانی، فرانسوی، ژاپنی، کره‌ای، تایلندی و…) برای نقشه انگلیسی‌اند.
 
 **لوگوی روشن و خاموش شدن**
 - صفحهٔ وب ← تنظیمات ← لوگو. هر عکسی از گوشی را انتخاب کنید؛ اندازه، چرخش و قالب خودکار درست می‌شود. «لوگوی پیش‌فرض» لوگوی 70mai را برمی‌گرداند.
@@ -563,7 +593,7 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 - `70mai-MapBuilder.exe` را اجرا کنید (نصب لازم نیست). کشور یا منطقه، بیشترین زوم، زبان نام خیابان‌ها و کارت حافظه را انتخاب کنید و «ساختن نقشه» را بزنید.
 - آخرین دادهٔ OpenStreetMap دانلود، نقشه روی کامپیوتر ساخته و در `MAP` کارت نوشته می‌شود. دوربین‌های سرعت از OpenStreetMap می‌آیند.
 - کشورهای بزرگ (مثل روسیه) هم ساخته می‌شوند؛ چند ساعت طول می‌کشد و چند ده گیگابایت جای خالی روی کامپیوتر می‌خواهد. اگر کامپیوتر وسط کار خاموش شد، دوباره «ساختن نقشه» را بزنید: زوم‌های تمام‌شده نگه داشته می‌شوند.
-- «فایل‌های مسیریابی» (پیش‌فرض روشن) `route.bin`، `places.txt` و صداهای راهنمای `MAP\nav` را هم می‌نویسد.
+- «فایل‌های مسیریابی» (پیش‌فرض روشن) `route.bin` و `places.txt` را هم می‌نویسد. صداهای هر ۷ زبان (`MAP\nav`) با هر نقشه نوشته می‌شوند.
 - «اتصال‌های هم‌زمان دانلود» (پیش‌فرض ۴، تا ۸): Geofabrik به هر اتصال فقط حدود ۰.۲ تا ۰.۴ مگابایت در ثانیه می‌دهد، پس چند اتصال با هم سریع‌ترند. دانلود قطع‌شده از همان‌جا ادامه پیدا می‌کند.
 - «استفاده از فایل دانلودشده (.osm.pbf)»: نقشه را از فایل `.osm.pbf` که خودتان دارید می‌سازد، حتی بدون اینترنت. نام فایل Geofabrik را نگه دارید (مثلاً `iran-latest.osm.pbf`) تا کشور شناخته شود.
 
@@ -596,7 +626,17 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 - **Только для A800S (DR2800).** Не прошивайте другую модель.
 - Прошивка неофициальная; устанавливайте на свой риск. Чтобы вернуться, или если камера больше не запускается, прошейте файл восстановления (официальная прошивка); см. «Восстановление».
 
-### Новое в v3.9.4
+### Новое в v4.0
+**Турецкий, испанский, португальский и польский**
+- Карта, страница настроек карты, экраны маршрута и компаса, веб-страница и окно Map Builder теперь есть и на Türkçe, Español, Português (Бразилия) и Polski.
+- Карта следует языку меню камеры (турецкий, испанский, португальский или польский), или выберите язык на странице настроек карты в пункте «Язык карты и голоса» — теперь в нём 8 вариантов. Украинский использует русский; японский, корейский, тайский и остальные языки меню — английский.
+- **Голоса этих четырёх языков берутся из пакета голосов на карте памяти,** потому что в прошивке для них нет места: оповещения о камерах, превышение, полиция, напоминание об отдыхе и подсказки маршрута, по 57 файлов на язык в `MAP\nav\tr`, `es`, `pt` и `pl`. Распакуйте `70mai-A800S_voice_pack_tr_es_pt_pl_v4.0.zip` в корень карты памяти. Map Builder записывает эти файлы с каждой картой, так что карте из него пакет не нужен.
+- Без пакета текст остаётся на вашем языке, а голос — английский.
+- При открытии карты голоса копируются в память камеры, и занятая карта памяти не обрывает подсказку.
+- Веб-страница: кнопки TR, ES, PT и PL рядом с FA, EN и RU.
+- Map Builder: названия улиц и на португальском и польском.
+
+### В v3.9.4
 **Навигация**
 - **Отмена маршрута на самой камере, без телефона:** OK на карте или на экране маршрута открывает настройки на пункте «Отменить маршрут»; нажмите OK ещё два раза.
 - **Новые настройки** (камера и веб-страница): голосовые подсказки маршрута вкл/выкл, заранее о манёврах («через 500 м поверните налево») вкл/выкл, экран маршрута при новом пункте вкл/выкл.
@@ -690,7 +730,8 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 ### Загрузки (страница Releases)
 | Файл | Что это |
 |---|---|
-| `70mai-A800S-map-firmware-v3.9.4.zip` | Прошивка: `FW_DR2800.bin` и `FORCEUPD.txt`, инструкция по установке и руководства |
+| `70mai-A800S-map-firmware-v4.0.zip` | Прошивка: `FW_DR2800.bin` и `FORCEUPD.txt`, инструкция по установке и руководства |
+| `70mai-A800S_voice_pack_tr_es_pt_pl_v4.0.zip` | Голоса на турецком, испанском, португальском и польском (`MAP\nav\tr`, `es`, `pt`, `pl`); для русского, английского и персидского, а также с картой из Map Builder не нужен |
 | `iran-map-1-z5-z15.zip`, `iran-map-2-z16.zip` | Готовая карта Ирана с камерами (11 196) |
 | `russia-map-*.zip` | Готовая карта России (камеры из OpenStreetMap) |
 | `iran-navigation.zip`, `russia-navigation.zip` | Файлы навигации для готовых карт: `MAP\route.bin` (маршруты), `MAP\places.txt` (поиск мест), `MAP\nav` (голосовые подсказки) |
@@ -713,7 +754,8 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 | Страница управления в браузере телефона | ❌ только приложение | ✅ состояние, настройки, просмотр и загрузка видео, журналы |
 | Напоминание об отдыхе | ❌ | ✅ |
 | Персидское меню и голосовые сообщения | ❌ | ✅ вместо китайского традиционного |
-| Язык карты и оповещений отдельно от меню | ❌ | ✅ персидский / английский / русский |
+| Карта, веб-страница и голос на 7 языках | ❌ | ✅ русский, английский, персидский, турецкий, испанский, португальский, польский |
+| Язык карты и оповещений отдельно от меню | ❌ | ✅ любой из 7 |
 | Свой логотип включения и выключения | ❌ | ✅ любая картинка, со страницы управления |
 | Перезагрузка из меню | ❌ только кнопкой питания | ✅ с карты и со страницы управления |
 | Wi-Fi | только точка доступа для приложения | точка доступа или подключение к телефону (STA); переключение из меню, карты или страницы сразу |
@@ -732,7 +774,8 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 1. **Прошивка:** распакуйте архив и положите `FW_DR2800.bin` и `FORCEUPD.txt` в корень карты памяти. Включите камеру от USB или прикуривателя **не нажимая кнопок**. Появится экран обновления, и камера перезапустится сама.
 2. **Карта:** распакуйте все архивы карты вашей страны в корень карты памяти, чтобы появилась папка `MAP` (`MAP\z5_0.map` … `MAP\roads.bin`). Мало места? Не копируйте файлы самого крупного масштаба (например, `z16`).
 3. **Навигация:** распакуйте туда же архив навигации вашей страны (`MAP\route.bin`, `MAP\places.txt`, `MAP\nav`).
-4. Включите камеру. Карта готова примерно через 20 секунд.
+4. **Голос на турецком, испанском, португальском или польском:** распакуйте туда же пакет голосов (`MAP\nav\tr`, `es`, `pt`, `pl`). Не нужен, если карту сделал Map Builder.
+5. Включите камеру. Карта готова примерно через 20 секунд.
 
 ### Руководство по функциям
 
@@ -788,7 +831,7 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 | Пробки | Цвет пробок на улицах | вкл / выкл |
 | Обновление пробок | Каждые N минут | 5 / 10 / 2 мин |
 | Напоминание об отдыхе | Через N минут езды | 120 / 90 / 180 / выкл |
-| Язык карты и голоса | Как в меню камеры или постоянный | как в меню / персидский / английский / русский |
+| Язык карты и голоса | Как в меню камеры или постоянный | как в меню / персидский / английский / русский / турецкий / испанский / португальский / польский |
 | Парковочный режим всю ночь | Выключение через 5 минут стоянки или работа всю ночь | выкл / вкл |
 | Запуск записи после стоянки | Запускает запись, если она не началась сама | вкл / выкл |
 | Доля экстренных видео | Сколько места карты только для экстренных видео | 16 / 5 / 10 / 25 % |
@@ -802,7 +845,7 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 
 **Страница управления в браузере телефона**
 - Подключитесь к Wi-Fi камеры и откройте `http://192.168.1.1/map/`. В режиме точки доступа телефона адрес указан в «Сведениях об устройстве».
-- Состояние (скорость, запись, GPS, карта памяти, Wi-Fi), все настройки карты, основные настройки камеры (с переключателем ADAS, настройками парковки, местом на карте и голосовыми сообщениями; сгруппированы как в меню камеры), кнопка «Экстренное сохранение», имя и пароль точки доступа, telnet, просмотр и загрузка видео, журналы, логотип, перезагрузка. Язык: кнопки fa / EN / RU.
+- Состояние (скорость, запись, GPS, карта памяти, Wi-Fi), все настройки карты, основные настройки камеры (с переключателем ADAS, настройками парковки, местом на карте и голосовыми сообщениями; сгруппированы как в меню камеры), кнопка «Экстренное сохранение», имя и пароль точки доступа, telnet, просмотр и загрузка видео, журналы, логотип, перезагрузка. Язык: кнопки FA / EN / RU / TR / ES / PT / PL.
 - Пароля нет: пользоваться может любой, кто подключён к Wi-Fi камеры. Удалять файлы нельзя.
 
 **Напоминание об отдыхе**
@@ -811,6 +854,8 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 **Языки**
 - По умолчанию английский. Язык меню меняется в настройках камеры («персидский» стоит на месте китайского традиционного, 繁體中文). Меню, голосовые сообщения, оповещения, карта и страница управления следуют ему.
 - «Язык карты и голоса» позволяет, например, английское меню и персидские карту и оповещения.
+- **Турецкий, испанский, португальский, польский:** карта, страница настроек и веб-страница на этом языке. Голосам (оповещения о камерах, превышение, полиция, напоминание об отдыхе, подсказки маршрута) нужен пакет голосов на карте памяти (`MAP\nav\tr`, `es`, `pt`, `pl`; см. «Загрузки») или карта из Map Builder; без него они на английском. Меню и голосовые сообщения самой камеры — от 70mai.
+- Украинский использует русский; остальные языки меню (немецкий, французский, японский, корейский, тайский и др.) — английский для карты.
 
 **Логотип включения и выключения**
 - Страница управления → Настройки → Логотип. Выберите любую картинку; размер, поворот и формат подгоняются сами. «Логотип по умолчанию» возвращает логотип 70mai.
@@ -849,7 +894,7 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 - Запустите `70mai-MapBuilder.exe` (установка не нужна). Выберите страну или регион, наибольший масштаб, язык названий улиц и карту памяти, затем «Собрать карту».
 - Программа загружает свежие данные OpenStreetMap, рисует карту на ПК и записывает её в `MAP` на карте памяти. Камеры скорости берутся из OpenStreetMap.
 - Большие страны (например, Россия) тоже собираются; это занимает часы и десятки ГБ свободного места на ПК. Если ПК выключился посреди работы, снова нажмите «Собрать карту»: готовые масштабы сохраняются.
-- «Файлы навигации» (включено по умолчанию) записывает также `route.bin`, `places.txt` и голосовые подсказки `MAP\nav`.
+- «Файлы навигации» (включено по умолчанию) записывает также `route.bin` и `places.txt`. Голосовые подсказки всех 7 языков (`MAP\nav`) записываются с каждой картой.
 - «Соединений для загрузки» (по умолчанию 4, до 8): Geofabrik отдаёт на одно соединение лишь около 0,2–0,4 МБ/с, поэтому несколько соединений быстрее. Прерванная загрузка продолжается с того же места.
 - «Взять скачанный файл (.osm.pbf)»: собирает карту из уже скачанного `.osm.pbf`, в том числе без интернета. Сохраните имя файла Geofabrik (например `russia-latest.osm.pbf`), чтобы страна определилась.
 
