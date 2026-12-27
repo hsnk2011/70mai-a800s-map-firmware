@@ -25,7 +25,23 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 - **A800S (DR2800) only.** Do not flash it on another model.
 - This is not official firmware; install it at your own risk. To go back, or if the camera no longer starts, flash the recovery file (the official firmware); see "Recovery".
 
-### New in v4.0
+### New in v4.1
+**Clock and date set themselves**
+- **From the GPS:** about 10 seconds after a steady GPS fix the camera's clock and date are set, and they stay right after a power-off. No phone app needed.
+- **From the internet:** on a phone hotspot the clock is also set from the internet. This is on by default now; `wifi_sta_time_sync=0` in `config.txt` switches it off.
+- **Time zone:** choose yours in the camera menu; an hour of summer time already on the clock is kept. If the menu doesn't have yours, write it in `config.txt`, for example `timezone=5:45`. In Iran a camera still on the factory GMT is set to GMT+3:30 once.
+- After an internet sync the camera no longer falls back to UTC at the next power-on, so video names and stamps show local time.
+- The clock on the map and the arrival time use the camera's local time in every country (they always showed Iran time before).
+- The first time, the clock may jump by hours; video names follow it from then on.
+
+**Parking**
+- The knock sensitivity you chose stays after a knock wakes the camera. Before, it dropped to the official firmware's level until the next drive.
+- A parking video that is still being recorded is no longer moved, and no wrong "new parking video" prompt plays when you get in after a second knock.
+
+**Other**
+- Full log: the clock's log (`clock.log`) and the process numbers are in it.
+
+### In v4.0
 **Turkish, Spanish, Portuguese and Polish**
 - The map, the map's settings page, the route guidance and compass screens, the web page and the Map Builder window are now also in Türkçe, Español, Português (Brazil) and Polski.
 - The map follows the camera menu (Turkish, Spanish, Portuguese or Polish), or pick a language on the map's settings page under "Map and voice language", which now has 8 choices. Ukrainian uses Russian; Japanese, Korean, Thai and the other menu languages use English.
@@ -129,7 +145,7 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 ### Downloads (Releases page)
 | File | What it is |
 |---|---|
-| `70mai-A800S-map-firmware-v4.0.zip` | The firmware: `FW_DR2800.bin` and `FORCEUPD.txt`, install guide and guides |
+| `70mai-A800S-map-firmware-v4.1.zip` | The firmware: `FW_DR2800.bin` and `FORCEUPD.txt`, install guide and guides |
 | `70mai-A800S_voice_pack_tr_es_pt_pl_v4.0.zip` | Voices in Turkish, Spanish, Portuguese and Polish (`MAP\nav\tr`, `es`, `pt`, `pl`); not needed for English, Persian and Russian, or with a map from Map Builder |
 | `iran-map-1-z5-z15.zip`, `iran-map-2-z16.zip` | Ready map of Iran with its speed cameras (11,196) |
 | `russia-map-*.zip` | Ready map of Russia (cameras from OpenStreetMap) |
@@ -160,6 +176,7 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 | Wi-Fi | AP for the app only | AP, or join a phone hotspot (STA); switch from the menu, map or web page at once |
 | Forced card format when there are many non-video files | ❌ recording stops until you format | ✅ removed; the map folder is fine |
 | Recording restarts after long parking | sometimes it doesn't | ✅ recording guard |
+| Clock and date | set by hand or by the phone app | ✅ by themselves, from the GPS and the internet |
 | Parking knock sensitivity | standard | ✅ more sensitive levels |
 | Getting in after a knock woke the camera | ❌ saved as a parking video, "new parking video" prompt | ✅ goes to the normal videos, no prompt |
 | Card space for emergency and parking videos | fixed: emergency 16 %, parking shares normal recording's space | ✅ adjustable; parking can have its own share; overwrite or keep old videos |
@@ -266,8 +283,8 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
   wifi_sta_ssid=hotspot name
   wifi_sta_pass=hotspot password
   wifi_sta_band=2.4G
-  wifi_sta_time_sync=1
   ```
+- The clock is set from the internet by itself on a hotspot (`wifi_sta_time_sync=0` switches it off). A time zone the camera menu doesn't have: `timezone=5:45`.
 - iPhone: Personal Hotspot → turn on Maximize Compatibility. A hotspot name without spaces or symbols is safest.
 - Back to the 70mai app: `wifi_mode=AP`, or from the menu / map settings.
 
@@ -325,7 +342,23 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 - فقط برای **A800S (DR2800)**. روی مدل دیگری فلش نکنید.
 - این فریمور رسمی نیست. با مسئولیت خودتان نصب کنید. برای برگشت یا وقتی دوربین بالا نمی‌آید، فایل بازیابی (فریمور رسمی) را فلش کنید؛ بخش «بازیابی» را ببینید.
 
-### تازه‌های v4.0
+### تازه‌های v4.1
+**ساعت و تاریخ خودکار**
+- **با GPS:** حدود ۱۰ ثانیه بعد از وصل شدن پایدار GPS، ساعت و تاریخ دوربین تنظیم می‌شود و بعد از خاموش شدن هم درست می‌ماند. به اپ گوشی نیازی نیست.
+- **با اینترنت:** روی هات‌اسپات گوشی، ساعت از اینترنت هم تنظیم می‌شود. این حالا پیش‌فرض روشن است؛ `wifi_sta_time_sync=0` در `config.txt` خاموشش می‌کند.
+- **منطقهٔ زمانی:** در منوی دوربین انتخاب کنید؛ اگر ساعت از قبل یک ساعت جلوتر (وقت تابستانی) باشد، همان می‌ماند. اگر منطقهٔ شما در منو نیست، در `config.txt` بنویسید، مثلاً `timezone=5:45`. در ایران، دوربینی که هنوز روی GMT کارخانه است یک بار روی GMT+3:30 گذاشته می‌شود.
+- بعد از تنظیم با اینترنت، دوربین دیگر در روشن شدن بعدی به UTC برنمی‌گردد؛ نام و ساعت روی ویدیوها به وقت محلی است.
+- ساعت روی نقشه و زمان رسیدن در هر کشور به وقت محلی دوربین است (قبلاً همیشه وقت ایران بود).
+- بار اول ممکن است ساعت چند ساعت جابه‌جا شود؛ نام ویدیوها از همان موقع با ساعت تازه است.
+
+**پارک**
+- حساسیت ضربه‌ای که انتخاب کرده‌اید بعد از بیدار شدن دوربین با ضربه هم می‌ماند. قبلاً تا رانندگی بعدی به سطح فریمور اصلی برمی‌گشت.
+- ویدیوی پارکی که هنوز در حال ضبط است دیگر جابه‌جا نمی‌شود، و وقتی بعد از ضربهٔ دوم سوار می‌شوید پیام اشتباه «ویدیوی پارک تازه» پخش نمی‌شود.
+
+**بقیه**
+- لاگ کامل: گزارش تنظیم ساعت (`clock.log`) و شمارهٔ پردازه‌ها هم در آن هست.
+
+### در v4.0
 **ترکی، اسپانیایی، پرتغالی و لهستانی**
 - نقشه، صفحهٔ تنظیمات نقشه، صفحهٔ راهنمای مسیر و قطب‌نما، صفحهٔ وب و پنجرهٔ Map Builder حالا به Türkçe، Español، Português (برزیل) و Polski هم هستند.
 - نقشه از زبان منوی دوربین پیروی می‌کند (ترکی، اسپانیایی، پرتغالی یا لهستانی)، یا در صفحهٔ تنظیمات نقشه، «زبان نقشه و صداها» را انتخاب کنید که حالا ۸ گزینه دارد. اوکراینی روسی است؛ ژاپنی، کره‌ای، تایلندی و بقیهٔ زبان‌های منو انگلیسی.
@@ -429,7 +462,7 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 ### دانلود (صفحهٔ Releases)
 | فایل | چیست |
 |---|---|
-| `70mai-A800S-map-firmware-v4.0.zip` | فریمور: `FW_DR2800.bin` و `FORCEUPD.txt`، راهنمای نصب و راهنماها |
+| `70mai-A800S-map-firmware-v4.1.zip` | فریمور: `FW_DR2800.bin` و `FORCEUPD.txt`، راهنمای نصب و راهنماها |
 | `70mai-A800S_voice_pack_tr_es_pt_pl_v4.0.zip` | صداهای ترکی، اسپانیایی، پرتغالی و لهستانی (`MAP\nav\tr`، `es`، `pt`، `pl`)؛ برای فارسی، انگلیسی و روسی، یا با نقشهٔ Map Builder لازم نیست |
 | `iran-map-1-z5-z15.zip` و `iran-map-2-z16.zip` | نقشهٔ آمادهٔ ایران و دوربین‌های کنترل سرعت (۱۱٬۱۹۶ دوربین) |
 | `russia-map-*.zip` | نقشهٔ آمادهٔ روسیه (دوربین‌ها از OpenStreetMap) |
@@ -460,6 +493,7 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 | وای‌فای | فقط AP برای اپ | AP یا اتصال به هات‌اسپات گوشی (STA)؛ تغییر از منو، نقشه یا صفحهٔ وب همان لحظه |
 | فرمت اجباری کارت وقتی فایل غیرویدیویی زیاد است | ❌ ضبط تا فرمت متوقف می‌شود | ✅ حذف شد؛ پوشهٔ نقشه مشکلی ندارد |
 | شروع دوبارهٔ ضبط بعد از پارک طولانی | گاهی شروع نمی‌شود | ✅ نگهبان ضبط |
+| ساعت و تاریخ | دستی یا با اپ گوشی | ✅ خودکار، از GPS و اینترنت |
 | حساسیت ضربه در پارک | معمولی | ✅ سطح‌های حساس‌تر |
 | سوار شدن بعد از بیدار شدن با ضربه | ❌ ویدیوی پارک و پیام «ویدیوی پارک تازه» | ✅ به ویدیوهای عادی می‌رود، بدون پیام |
 | سهم کارت برای ویدیوی اضطراری و پارک | ثابت: اضطراری ۱۶٪، پارک هم‌سهم ضبط عادی | ✅ قابل تنظیم؛ سهم جدا برای پارک؛ پاک شدن یا نگه داشتن قدیمی‌ها |
@@ -566,8 +600,8 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
   wifi_sta_ssid=نام هات‌اسپات
   wifi_sta_pass=رمز هات‌اسپات
   wifi_sta_band=2.4G
-  wifi_sta_time_sync=1
   ```
+- روی هات‌اسپات ساعت خودش از اینترنت تنظیم می‌شود (`wifi_sta_time_sync=0` خاموشش می‌کند). منطقهٔ زمانی‌ای که در منوی دوربین نیست: `timezone=5:45`.
 - آیفون: Personal Hotspot ← Maximize Compatibility روشن. اسم هات‌اسپات بهتر است بدون فاصله و علامت باشد.
 - برای برگشت به اپ 70mai: `wifi_mode=AP`، یا از منو / صفحهٔ تنظیمات نقشه.
 
@@ -626,7 +660,23 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 - **Только для A800S (DR2800).** Не прошивайте другую модель.
 - Прошивка неофициальная; устанавливайте на свой риск. Чтобы вернуться, или если камера больше не запускается, прошейте файл восстановления (официальная прошивка); см. «Восстановление».
 
-### Новое в v4.0
+### Новое в v4.1
+**Часы и дата настраиваются сами**
+- **По GPS:** примерно через 10 секунд устойчивого приёма GPS часы и дата камеры устанавливаются и остаются верными после выключения. Приложение на телефоне не нужно.
+- **По интернету:** при подключении к точке доступа телефона часы сверяются и по интернету. Теперь это включено по умолчанию; `wifi_sta_time_sync=0` в `config.txt` отключает.
+- **Часовой пояс:** выберите его в меню камеры; если часы уже идут на час вперёд (летнее время), это сохраняется. Если вашего пояса нет в меню, укажите его в `config.txt`, например `timezone=5:45`. В Иране камера с заводским GMT один раз переводится на GMT+3:30.
+- После сверки по интернету камера больше не возвращается к UTC при следующем включении: имена и отметки времени видео показывают местное время.
+- Часы на карте и время прибытия показывают местное время камеры в любой стране (раньше всегда было время Ирана).
+- В первый раз часы могут сдвинуться на несколько часов; имена видео с этого момента идут по новому времени.
+
+**Парковка**
+- Выбранная чувствительность к ударам сохраняется и после пробуждения камеры от удара. Раньше до следующей поездки она падала до уровня официальной прошивки.
+- Парковочное видео, которое ещё записывается, больше не перемещается, и при посадке после второго удара не звучит ложное сообщение «новое видео парковки».
+
+**Другое**
+- Полный журнал: в нём есть журнал часов (`clock.log`) и номера процессов.
+
+### В v4.0
 **Турецкий, испанский, португальский и польский**
 - Карта, страница настроек карты, экраны маршрута и компаса, веб-страница и окно Map Builder теперь есть и на Türkçe, Español, Português (Бразилия) и Polski.
 - Карта следует языку меню камеры (турецкий, испанский, португальский или польский), или выберите язык на странице настроек карты в пункте «Язык карты и голоса» — теперь в нём 8 вариантов. Украинский использует русский; японский, корейский, тайский и остальные языки меню — английский.
@@ -730,7 +780,7 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 ### Загрузки (страница Releases)
 | Файл | Что это |
 |---|---|
-| `70mai-A800S-map-firmware-v4.0.zip` | Прошивка: `FW_DR2800.bin` и `FORCEUPD.txt`, инструкция по установке и руководства |
+| `70mai-A800S-map-firmware-v4.1.zip` | Прошивка: `FW_DR2800.bin` и `FORCEUPD.txt`, инструкция по установке и руководства |
 | `70mai-A800S_voice_pack_tr_es_pt_pl_v4.0.zip` | Голоса на турецком, испанском, португальском и польском (`MAP\nav\tr`, `es`, `pt`, `pl`); для русского, английского и персидского, а также с картой из Map Builder не нужен |
 | `iran-map-1-z5-z15.zip`, `iran-map-2-z16.zip` | Готовая карта Ирана с камерами (11 196) |
 | `russia-map-*.zip` | Готовая карта России (камеры из OpenStreetMap) |
@@ -761,6 +811,7 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
 | Wi-Fi | только точка доступа для приложения | точка доступа или подключение к телефону (STA); переключение из меню, карты или страницы сразу |
 | Принудительное форматирование карты при большом объёме не-видео файлов | ❌ запись стоит до форматирования | ✅ убрано; папка карты не мешает |
 | Запись после долгой стоянки | иногда не начинается | ✅ страж записи |
+| Часы и дата | вручную или через приложение | ✅ сами, по GPS и интернету |
 | Чувствительность к ударам на стоянке | обычная | ✅ более чувствительные уровни |
 | Посадка в машину после пробуждения от удара | ❌ видео парковки и сообщение «новое видео парковки» | ✅ уходит в обычные видео, без сообщения |
 | Место на карте для экстренных видео и парковки | фиксировано: экстренные 16 %, парковка делит место с обычной записью | ✅ настраивается; своя доля для парковки; стирать или хранить старые видео |
@@ -867,8 +918,8 @@ An unofficial firmware for the **70mai A800S (DR2800)** dash cam, built on the o
   wifi_sta_ssid=имя точки доступа
   wifi_sta_pass=пароль точки доступа
   wifi_sta_band=2.4G
-  wifi_sta_time_sync=1
   ```
+- На точке доступа часы сверяются по интернету сами (`wifi_sta_time_sync=0` отключает). Часовой пояс, которого нет в меню камеры: `timezone=5:45`.
 - iPhone: Режим модема → включите «Максимальная совместимость». Имя точки доступа лучше без пробелов и символов.
 - Вернуться к приложению 70mai: `wifi_mode=AP`, или в меню / настройках карты.
 
